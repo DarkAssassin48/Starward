@@ -18,6 +18,7 @@
 		<StartupObject>Starward.StarwardStartup</StartupObject>
 		<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 		<DefineConstants Condition="'$(StarwardDisableUpdateCheck)' == 'true'">$(DefineConstants);DONOT_CHECK_UPDATE</DefineConstants>
+		<DefineConstants Condition="'$(StarwardForkWidgetPackage)' == 'true'">$(DefineConstants);STARWARD_FORK_WIDGETS</DefineConstants>
 		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
 		<ApplicationIcon>../logo.ico</ApplicationIcon>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -28,6 +29,10 @@
 		<StartupHookSupport Condition="'$(Configuration)' == 'Debug'">true</StartupHookSupport>
 		<ProjectPriFileName>resources.pri</ProjectPriFileName>
 	</PropertyGroup>
+
+	<ItemGroup Condition="'$(StarwardForkWidgetPackage)' == 'true'">
+		<AssemblyMetadata Include="StarwardForkWidgetProvider" Value="true" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

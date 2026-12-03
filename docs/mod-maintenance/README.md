@@ -8,6 +8,7 @@ Use the diff from this tag to `agent/starward-testing` as the current mod defini
 - Preserve upstream's game-update fixes, widget provider startup and widget services alongside the fork's startup and HoYoLAB scheduling.
 - Keep Windows CI regression tests and the update-disabled test builds, with upstream's checks for build command failures.
 - Keep the new widget resources alongside the fork's localized time, calendar and import strings. HoYoverse Pass sign-in remains upstream-based.
+- For the test artifacts, [Windows 11 widgets](windows-11-widgets.md) are registered with a separate package identity and COM class; the official installation is not replaced.
 
 ## Starward 0.19.2 port
 

@@ -17,12 +17,15 @@ using System.IO.Compression;
 using System.IO.Hashing;
 using System.Net;
 using System.Net.Http.Json;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
+using System.Xml.Linq;
 
 
 const string UrlPrefix = "https://starward-static.scighost.com/release";
@@ -35,6 +38,7 @@ var knownCommands = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     "pack",
     "manifest",
     "merge",
+    "widget-package",
 };
 
 string command = "full";
@@ -50,7 +54,7 @@ if (args.Length > 0 && !args[0].StartsWith('-'))
     else
     {
         Console.ForegroundColor = ConsoleColor.Red;
-        Console.WriteLine($"Error: Unknown subcommand '{args[0]}'. Supported subcommands: res, compile, pack, manifest, merge.");
+        Console.WriteLine($"Error: Unknown subcommand '{args[0]}'. Supported subcommands: res, compile, pack, manifest, merge, widget-package.");
         Console.ResetColor();
         return 0;
     }
@@ -134,6 +138,32 @@ if (string.Equals(command, "res", StringComparison.OrdinalIgnoreCase))
 }
 
 string? version = config.GetValue<string>("version");
+
+if (command is "widget-package")
+{
+    string? appDirectory = config.GetValue<string>("app-dir");
+    if (string.IsNullOrWhiteSpace(version) || string.IsNullOrWhiteSpace(appDirectory))
+    {
+        Console.Error.WriteLine("Usage: dotnet run publish.cs -- widget-package --version <version> --app-dir <published fork app directory>");
+        return 1;
+    }
+
+    appDirectory = Path.GetFullPath(appDirectory);
+    if (!File.Exists(Path.Combine(appDirectory, "Starward.exe")))
+    {
+        throw new FileNotFoundException("The published fork executable was not found.", Path.Combine(appDirectory, "Starward.exe"));
+    }
+    if (!IsForkWidgetBuild(Path.Combine(appDirectory, "Starward.dll")))
+    {
+        throw new InvalidOperationException("Publish Starward with -p:StarwardForkWidgetPackage=true before building the fork widget package.");
+    }
+    string packagePath = await BuildIdentityPackageAsync(version, appDirectory, appDirectory, forkWidgets: true);
+    await RunToolAsync("pwsh.exe",
+        ["-NoProfile", "-File", Path.GetFullPath("scripts/Sign-StarwardForkWidgetPackage.ps1"),
+         "-PackagePath", packagePath, "-SignToolPath", FindSdkTool("signtool.exe"), "-Publisher", ForkWidgetPackageIdentity.Publisher]);
+    return 0;
+}
+
 bool rawEnableDiff = config.GetValue<bool>("diff");
 string? rawArchOption = config.GetValue<string>("arch");
 
@@ -291,7 +321,7 @@ return 0;
 
 
 
-async Task<string> BuildIdentityPackageAsync(string releaseVersion, string appOutputDirectory, string outputDirectory)
+async Task<string> BuildIdentityPackageAsync(string releaseVersion, string appOutputDirectory, string outputDirectory, bool forkWidgets = false)
 {
     string msixVersion = ToMsixVersion(releaseVersion);
     string stringsRoot = Path.GetFullPath("src/Starward/Strings");
@@ -323,8 +353,9 @@ async Task<string> BuildIdentityPackageAsync(string releaseVersion, string appOu
 
     string makePri = FindSdkTool("makepri.exe");
     string makeAppx = FindSdkTool("makeappx.exe");
-    string priStage = Path.Combine(Path.GetTempPath(), "Starward.Package.Pri." + Guid.NewGuid().ToString("N"));
-    string packageStage = Path.Combine(Path.GetTempPath(), "Starward.Package.Build." + Guid.NewGuid().ToString("N"));
+    string stageRoot = forkWidgets ? outputDirectory : Path.GetTempPath();
+    string priStage = Path.Combine(stageRoot, "Starward.Package.Pri." + Guid.NewGuid().ToString("N"));
+    string packageStage = Path.Combine(stageRoot, "Starward.Package.Build." + Guid.NewGuid().ToString("N"));
 
     Console.WriteLine($"Building identity package {msixVersion}...");
     try
@@ -365,7 +396,8 @@ async Task<string> BuildIdentityPackageAsync(string releaseVersion, string appOu
         await File.WriteAllTextAsync(Path.Combine(priStage, "priconfig.xml"), priConfig, new UTF8Encoding(false));
 
         string priPath = Path.Combine(priStage, "resources.pri");
-        await RunToolAsync(makePri, ["new", "/pr", priStage, "/cf", Path.Combine(priStage, "priconfig.xml"), "/of", priPath, "/in", "Starward", "/o"]);
+        string priIndexName = forkWidgets ? ForkWidgetPackageIdentity.Name : "Starward";
+        await RunToolAsync(makePri, ["new", "/pr", priStage, "/cf", Path.Combine(priStage, "priconfig.xml"), "/of", priPath, "/in", priIndexName, "/o"]);
 
         Directory.CreateDirectory(packageStage);
         File.Copy(priPath, Path.Combine(packageStage, "resources.pri"));
@@ -514,9 +546,35 @@ async Task<string> BuildIdentityPackageAsync(string releaseVersion, string appOu
             throw new Exception("The Identity element with a Version attribute was not found in the embedded package manifest.");
         }
         manifestText = versionPattern.Replace(manifestText, match => match.Groups[1].Value + msixVersion + match.Groups[2].Value, 1);
+        if (forkWidgets)
+        {
+            XDocument manifest = XDocument.Parse(manifestText);
+            XNamespace root = "http://schemas.microsoft.com/appx/manifest/foundation/windows10";
+            XNamespace uap = "http://schemas.microsoft.com/appx/manifest/uap/windows10";
+            XNamespace uap3 = "http://schemas.microsoft.com/appx/manifest/uap/windows10/3";
+            XNamespace com = "http://schemas.microsoft.com/appx/manifest/com/windows10";
+            var identity = manifest.Root!.Element(root + "Identity")!;
+            identity.SetAttributeValue("Name", ForkWidgetPackageIdentity.Name);
+            identity.SetAttributeValue("Publisher", ForkWidgetPackageIdentity.Publisher);
+            var properties = manifest.Root.Element(root + "Properties")!;
+            properties.Element(root + "DisplayName")!.Value = ForkWidgetPackageIdentity.DisplayName;
+            properties.Element(root + "PublisherDisplayName")!.Value = "DarkAssassin48";
+            var visualElements = manifest.Descendants(uap + "VisualElements").Single();
+            visualElements.SetAttributeValue("DisplayName", ForkWidgetPackageIdentity.DisplayName);
+            visualElements.SetAttributeValue("Description", ForkWidgetPackageIdentity.DisplayName);
+            manifest.Descendants(uap3 + "AppExtension").Single().SetAttributeValue("DisplayName", ForkWidgetPackageIdentity.DisplayName);
+            manifest.Descendants(com + "Class").Single().SetAttributeValue("Id", ForkWidgetPackageIdentity.Clsid);
+            manifest.Descendants(root + "CreateInstance").Single().SetAttributeValue("ClassId", ForkWidgetPackageIdentity.Clsid);
+            // Unprefixed widget elements inherit the package's default namespace.
+            manifestText = manifest.Declaration + Environment.NewLine + manifest;
+
+            var widgetAssets = Path.Combine(packageAssets, "Widget");
+            Directory.CreateDirectory(widgetAssets);
+            File.Copy(screenshotPath, Path.Combine(widgetAssets, "WidgetScreenshot.png"));
+        }
         await File.WriteAllTextAsync(Path.Combine(packageStage, "AppxManifest.xml"), manifestText, new UTF8Encoding(false));
 
-        string msixPath = Path.Combine(outputDirectory, "Starward.Package.msix");
+        string msixPath = Path.Combine(outputDirectory, forkWidgets ? ForkWidgetPackageIdentity.FileName : "Starward.Package.msix");
         if (File.Exists(msixPath))
         {
             File.Delete(msixPath);
@@ -552,6 +610,34 @@ static void TryDeleteDirectory(string path)
     catch
     {
     }
+}
+
+static bool IsForkWidgetBuild(string path)
+{
+    using var stream = File.OpenRead(path);
+    using var pe = new PEReader(stream);
+    var metadata = pe.GetMetadataReader();
+    foreach (var handle in metadata.GetAssemblyDefinition().GetCustomAttributes())
+    {
+        var attribute = metadata.GetCustomAttribute(handle);
+        if (attribute.Constructor.Kind != HandleKind.MemberReference ||
+            metadata.GetMemberReference((MemberReferenceHandle)attribute.Constructor).Parent is not { Kind: HandleKind.TypeReference } typeHandle)
+        {
+            continue;
+        }
+        var type = metadata.GetTypeReference((TypeReferenceHandle)typeHandle);
+        if (metadata.GetString(type.Namespace) == "System.Reflection" &&
+            metadata.GetString(type.Name) == "AssemblyMetadataAttribute")
+        {
+            var value = metadata.GetBlobReader(attribute.Value);
+            if (value.ReadUInt16() == 1 && value.ReadSerializedString() == "StarwardForkWidgetProvider" &&
+                value.ReadSerializedString() == "true")
+            {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 

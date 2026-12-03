@@ -13,7 +13,11 @@ internal static class WidgetComServer
 {
 
     // Must match com:Class Id and CreateInstance ClassId in appxmanifest.xml.
+#if STARWARD_FORK_WIDGETS
+    public static readonly Guid Clsid = Guid.Parse(global::Starward.Setup.Core.ForkWidgetPackageIdentity.Clsid);
+#else
     public static readonly Guid Clsid = Guid.Parse("B6F3D1E2-8A4C-4F7B-9D2E-5C1A7E9B3D60");
+#endif
 
     /// <summary>
     /// How long the provider process may stay idle before it exits.
