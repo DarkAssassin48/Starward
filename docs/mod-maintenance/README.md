@@ -1,9 +1,17 @@
 # Starward fix mod — maintenance snapshot
 
+## Starward 0.19.3 port
+
+The current baseline is Starward 0.19.3 (`e4b0769a5525f26cf61af8c3c6f1a23c17136459`).
+Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+
+- Preserve upstream's game-update fixes, widget provider startup and widget services alongside the fork's startup and HoYoLAB scheduling.
+- Keep Windows CI regression tests and the update-disabled test builds, with upstream's checks for build command failures.
+- Keep the new widget resources alongside the fork's localized time, calendar and import strings. HoYoverse Pass sign-in remains upstream-based.
+
 ## Starward 0.19.2 port
 
-The current baseline is Starward 0.19.2 (`acb272dfc4cad2267f0e3486276633b11b478626`).
-Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+The previous baseline was Starward 0.19.2 (`acb272dfc4cad2267f0e3486276633b11b478626`).
 
 - Use the official HoYoLAB request changes for the international HSR `-10001` fix.
   The experimental 0.19.0 Pass exchange stays in history only.

@@ -1,4 +1,10 @@
-# Starward 0.19.2 fix mod
+# Starward 0.19.3 fix mod
+
+- Includes the upstream game-update fixes and the Windows 11 Daily Note widget.
+- Preserves the fork's HoYoLAB scheduling, Nexus Anima support, playtime calendar, localization, Star Rail interface changes, and warp statistics.
+- HoYoverse Pass sign-in still uses the upstream implementation.
+
+## Archive: Starward 0.19.2 fix mod
 
 - Includes the upstream fixes for international HSR `-10001`, Genshin HDR settings, and the Pass account display when switching games.
 - Preserves the 0.19.1 fork features and fixes for legacy wish imports, startup backgrounds, saved-session selection, and the public Genshin manifest request.

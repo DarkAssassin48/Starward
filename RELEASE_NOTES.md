@@ -1,6 +1,6 @@
-# Starward 0.19.2 fix mod
+# Starward 0.19.3 fix mod
 
 - Russian release notes: `RELEASE_NOTES_RU.md`
 - English release notes: `RELEASE_NOTES_EN.md`
 
-Based on Starward 0.19.2 (`acb272dfc4cad2267f0e3486276633b11b478626`).
+Based on Starward 0.19.3 (`e4b0769a5525f26cf61af8c3c6f1a23c17136459`).

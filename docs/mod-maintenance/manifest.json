@@ -3,8 +3,8 @@
   "mod_name": "Starward fix mod",
   "release_name": "Starward 0.18.2 fix mod",
   "current_baseline": {
-    "version": "0.19.2",
-    "commit": "acb272dfc4cad2267f0e3486276633b11b478626",
+    "version": "0.19.3",
+    "commit": "e4b0769a5525f26cf61af8c3c6f1a23c17136459",
     "pull_request": 14,
     "passport": "upstream"
   },
