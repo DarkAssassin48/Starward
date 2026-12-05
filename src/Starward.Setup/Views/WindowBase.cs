@@ -182,6 +182,17 @@ public class WindowBase : Window
         {
             baseFolder = Path.GetFullPath(baseFolder)?.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
         }
+        try
+        {
+            bool killed = false;
+            foreach (Process p in Process.GetProcessesByName("WidgetService"))
+            {
+                p.Kill();
+                killed = true;
+            }
+            await Task.Delay(500);
+        }
+        catch { }
         var ps = Process.GetProcessesByName("Starward").Where(p => p.Id != Environment.ProcessId).Where(x => x.MainModule?.FileName.StartsWith(baseFolder ?? "") ?? true);
         if (ps.Any())
         {

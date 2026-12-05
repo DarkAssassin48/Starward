@@ -133,6 +133,161 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Cannot Migrate 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_CannotMigrate {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_CannotMigrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Convert to Installation 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_ConvertToInstallation {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_ConvertToInstallation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 It is already an installed version or running on a removable storage device, so no conversion is needed. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSo" +
+                        "NoConversionIsNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Later 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_Latter {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_Latter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate {0} files successfully 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_Migrate0FilesSuccessfully {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_Migrate0FilesSuccessfully", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate Data 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateData {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate data files to target folder. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateDataFilesToTargetFolder {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateDataFilesToTargetFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate failed 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateFailed {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrate Finished 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrateFinished {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrateFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrating database... 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigratingDatabase {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigratingDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migrating files... 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigratingFiles {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigratingFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Migration cancelled. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_MigrationCancelled {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_MigrationCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open Homepage 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_OpenHomepage {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_OpenHomepage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Please download the installation package from the project homepage and run it. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunI" +
+                        "t", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Target folder: 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_TargetFolder {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_TargetFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 The database file already exists in the target folder. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 User data folder not exists. 的本地化字符串。
+        /// </summary>
+        public static string AdvancedSetting_UserDataFolderNotExists {
+            get {
+                return ResourceManager.GetString("AdvancedSetting_UserDataFolderNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Defeated Boss 的本地化字符串。
         /// </summary>
         public static string ApocalypticShadowPage_DefeatedBoss {
@@ -638,6 +793,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Log out 的本地化字符串。
+        /// </summary>
+        public static string Common_LogOut {
+            get {
+                return ResourceManager.GetString("Common_LogOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Network Error 的本地化字符串。
         /// </summary>
         public static string Common_NetworkError {
@@ -908,6 +1072,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Period Progress 的本地化字符串。
+        /// </summary>
+        public static string DailyNoteButton_PeriodProgress {
+            get {
+                return ResourceManager.GetString("DailyNoteButton_PeriodProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Polychromes Claimed 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_PolychromesClaimed {
@@ -926,7 +1099,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Accumulated Points 的本地化字符串。
+        ///   查找类似 Periodic Points 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_StarRail_AccumulatedPoints {
             get {
@@ -1034,6 +1207,24 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 To Temper Thyself and Journey Far 的本地化字符串。
+        /// </summary>
+        public static string DailyNoteButton_ToTemperThyselfAndJourneyFar {
+            get {
+                return ResourceManager.GetString("DailyNoteButton_ToTemperThyselfAndJourneyFar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Week Progress 的本地化字符串。
+        /// </summary>
+        public static string DailyNoteButton_WeekProgress {
+            get {
+                return ResourceManager.GetString("DailyNoteButton_WeekProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Battery Charge 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_ZZZ_BatteryCharge {
@@ -1079,7 +1270,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Engagement Today 的本地化字符串。
+        ///   查找类似 Daily Activity 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_ZZZ_EngagementToday {
             get {
@@ -1935,6 +2126,60 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Add Games 的本地化字符串。
+        /// </summary>
+        public static string FindGamesDialog_AddGames {
+            get {
+                return ResourceManager.GetString("FindGamesDialog_AddGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Find Installed Games 的本地化字符串。
+        /// </summary>
+        public static string FindGamesDialog_FindInstalledGames {
+            get {
+                return ResourceManager.GetString("FindGamesDialog_FindInstalledGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No game files were found. 的本地化字符串。
+        /// </summary>
+        public static string FindGamesDialog_NoGameFilesWereFound {
+            get {
+                return ResourceManager.GetString("FindGamesDialog_NoGameFilesWereFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Quick Search 的本地化字符串。
+        /// </summary>
+        public static string FindGamesDialog_QuickSearch {
+            get {
+                return ResourceManager.GetString("FindGamesDialog_QuickSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Scan All Drives 的本地化字符串。
+        /// </summary>
+        public static string FindGamesDialog_ScanAllDrives {
+            get {
+                return ResourceManager.GetString("FindGamesDialog_ScanAllDrives", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Select the Games to Add 的本地化字符串。
+        /// </summary>
+        public static string FindGamesDialog_SelectTheGamesToAdd {
+            get {
+                return ResourceManager.GetString("FindGamesDialog_SelectTheGamesToAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Cycles used: 的本地化字符串。
         /// </summary>
         public static string ForgottenHallPage_CyclesUsed {
@@ -2264,6 +2509,12 @@ namespace Starward.Language {
         public static string GachaLogPage_ImportFrom0 {
             get {
                 return ResourceManager.GetString("GachaLogPage_ImportFrom0", resourceCulture);
+            }
+        }
+
+        public static string GachaLogPage_InvalidLegacyImport {
+            get {
+                return ResourceManager.GetString("GachaLogPage_InvalidLegacyImport", resourceCulture);
             }
         }
         
@@ -2646,6 +2897,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Hot update check failed 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherPage_HotUpdateCheckFailed {
+            get {
+                return ResourceManager.GetString("GameLauncherPage_HotUpdateCheckFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Launch with DX12 的本地化字符串。
         /// </summary>
         public static string GameLauncherPage_LaunchWithDX12 {
@@ -2772,11 +3032,56 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Delete some cutscene resource to save storage space. Once enabled, the launcher will take over the game&apos;s hot updates. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_CutsceneResourceManageDesc {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_CutsceneResourceManageDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cutscene Resource Management 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_CutsceneResourceManagement {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_CutsceneResourceManagement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cutscene resource manifest is unavailable. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_CutsceneResourceManifestIsUnavailable {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_CutsceneResourceManifestIsUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Deleted Resource 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_DeletedResource {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_DeletedResource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Drag and drop image / video files. 的本地化字符串。
         /// </summary>
         public static string GameLauncherSettingDialog_DragAndDropImageOrVideoFiles {
             get {
                 return ResourceManager.GetString("GameLauncherSettingDialog_DragAndDropImageOrVideoFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game or install task is running. 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_GameOrInstallTaskIsRunning {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_GameOrInstallTaskIsRunning", resourceCulture);
             }
         }
         
@@ -2799,11 +3104,47 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Local Resource 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_LocalResource {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_LocalResource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Manage Resource 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_ManageResource {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_ManageResource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Relocate Game 的本地化字符串。
         /// </summary>
         public static string GameLauncherSettingDialog_RelocateGame {
             get {
                 return ResourceManager.GetString("GameLauncherSettingDialog_RelocateGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Render Mode 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_RenderMode {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_RenderMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Resource Management 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_ResourceManagement {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_ResourceManagement", resourceCulture);
             }
         }
         
@@ -2844,6 +3185,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Startup Setting 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_StartupSetting {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_StartupSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 The Starward program is inside the game folder and will be deleted along with the game. Please move the program out of the game folder and try again. 的本地化字符串。
         /// </summary>
         public static string GameLauncherSettingDialog_UninstallGameStarwardProgramFolderWarning {
@@ -2867,6 +3217,15 @@ namespace Starward.Language {
         public static string GameLauncherSettingDialog_UninstallGameWarning {
             get {
                 return ResourceManager.GetString("GameLauncherSettingDialog_UninstallGameWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Unlock Petit Planet Mouse Movement Range Limit 的本地化字符串。
+        /// </summary>
+        public static string GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary {
+            get {
+                return ResourceManager.GetString("GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary", resourceCulture);
             }
         }
         
@@ -3085,6 +3444,24 @@ namespace Starward.Language {
         public static string GameRecordPage_AnomalyArbitration {
             get {
                 return ResourceManager.GetString("GameRecordPage_AnomalyArbitration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Planet Card 的本地化字符串。
+        /// </summary>
+        public static string GameRecordPage_PlanetCard {
+            get {
+                return ResourceManager.GetString("GameRecordPage_PlanetCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Pre-register 的本地化字符串。
+        /// </summary>
+        public static string GameReservationView_PreRegister {
+            get {
+                return ResourceManager.GetString("GameReservationView_PreRegister", resourceCulture);
             }
         }
         
@@ -3983,6 +4360,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Unofficial APP. Please be mindful of your account security. 的本地化字符串。
+        /// </summary>
+        public static string HypLoginWindow_UnofficialAPPPleaseBeMindfulOfYourAccountSecurity {
+            get {
+                return ResourceManager.GetString("HypLoginWindow_UnofficialAPPPleaseBeMindfulOfYourAccountSecurity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Convert failed 的本地化字符串。
         /// </summary>
         public static string ImageBatchConvertWindow_ConvertFailed {
@@ -4604,11 +4990,56 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Current account doesn&apos;t have beta testing access 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_CurrentAccountDoesnTHaveBetaTestingAccess {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_CurrentAccountDoesnTHaveBetaTestingAccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Desktop Shortcut 的本地化字符串。
         /// </summary>
         public static string InstallGameDialog_DesktopShortcut {
             get {
                 return ResourceManager.GetString("InstallGameDialog_DesktopShortcut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Download Resources 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_DownloadResources {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_DownloadResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to acquire download resources 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_FailedToAcquireDownloadResources {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_FailedToAcquireDownloadResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game resources do not exist 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_GameResourcesDoNotExist {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_GameResourcesDoNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game Version 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_GameVersion {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_GameVersion", resourceCulture);
             }
         }
         
@@ -4658,11 +5089,29 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Loading download resources 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_LoadingDownloadResources {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_LoadingDownloadResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Locate Game 的本地化字符串。
         /// </summary>
         public static string InstallGameDialog_LocateGame {
             get {
                 return ResourceManager.GetString("InstallGameDialog_LocateGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Login expired. Please log in again. 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_LoginExpiredPleaseLogInAgain {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_LoginExpiredPleaseLogInAgain", resourceCulture);
             }
         }
         
@@ -4704,6 +5153,15 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Space Required 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_SpaceRequired {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_SpaceRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Space Required to Unzip 的本地化字符串。
         /// </summary>
         public static string InstallGameDialog_SpaceRequiredToUnzip {
@@ -4736,6 +5194,15 @@ namespace Starward.Language {
         public static string InstallGameDialog_ThePathYouSelectMustBeOnTheSameDriveAsTheLinkPath {
             get {
                 return ResourceManager.GetString("InstallGameDialog_ThePathYouSelectMustBeOnTheSameDriveAsTheLinkPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Voiceover Resources 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_VoiceoverResources {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_VoiceoverResources", resourceCulture);
             }
         }
         
@@ -4880,6 +5347,114 @@ namespace Starward.Language {
         public static string Language_Korean {
             get {
                 return ResourceManager.GetString("Language_Korean", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Add Custom Channel 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigSettingDialog_AddCustomChannel {
+            get {
+                return ResourceManager.GetString("LauncherConfigSettingDialog_AddCustomChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Auth Login 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigSettingDialog_AuthLogin {
+            get {
+                return ResourceManager.GetString("LauncherConfigSettingDialog_AuthLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Beta Server 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigSettingDialog_BetaServer {
+            get {
+                return ResourceManager.GetString("LauncherConfigSettingDialog_BetaServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ID, Name and Region cannot be empty. 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigSettingDialog_IDNameAndRegionCannotBeEmpty {
+            get {
+                return ResourceManager.GetString("LauncherConfigSettingDialog_IDNameAndRegionCannotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Launcher Channel Setting 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigSettingDialog_LauncherChannelSetting {
+            get {
+                return ResourceManager.GetString("LauncherConfigSettingDialog_LauncherChannelSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No games found for this launcher. 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigSettingDialog_NoGamesFoundForThisLauncher {
+            get {
+                return ResourceManager.GetString("LauncherConfigSettingDialog_NoGamesFoundForThisLauncher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Actual storage space used: 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigView_ActualStorageSpaceUsed {
+            get {
+                return ResourceManager.GetString("LauncherConfigView_ActualStorageSpaceUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Find installed games or add channel servers. 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigView_FindInstalledGamesOrAddChannelServers {
+            get {
+                return ResourceManager.GetString("LauncherConfigView_FindInstalledGamesOrAddChannelServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Installed Games 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigView_InstalledGames {
+            get {
+                return ResourceManager.GetString("LauncherConfigView_InstalledGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Pre-Register 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigView_PreRegister {
+            get {
+                return ResourceManager.GetString("LauncherConfigView_PreRegister", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Share storage space with other games through hard links: 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigView_ShareStorageSpaceWithOtherGamesThroughHardLinks {
+            get {
+                return ResourceManager.GetString("LauncherConfigView_ShareStorageSpaceWithOtherGamesThroughHardLinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 View Details 的本地化字符串。
+        /// </summary>
+        public static string LauncherConfigView_ViewDetails {
+            get {
+                return ResourceManager.GetString("LauncherConfigView_ViewDetails", resourceCulture);
             }
         }
         
@@ -5398,6 +5973,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Log in again 的本地化字符串。
+        /// </summary>
+        public static string MainView_LogInAgain {
+            get {
+                return ResourceManager.GetString("MainView_LogInAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Login failed 的本地化字符串。
+        /// </summary>
+        public static string MainView_LoginFailed {
+            get {
+                return ResourceManager.GetString("MainView_LoginFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Use the current account to log into the game 的本地化字符串。
+        /// </summary>
+        public static string MainView_UseTheCurrentAccountToLogIntoTheGame {
+            get {
+                return ResourceManager.GetString("MainView_UseTheCurrentAccountToLogIntoTheGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 The program does not have permission to access the following folder. Please restart as administrator or move the folder. 的本地化字符串。
         /// </summary>
         public static string NoPermissionWindow_NoPermissionToFolderRestartOrClose {
@@ -5448,6 +6050,15 @@ namespace Starward.Language {
         public static string PlayTimeStatsDialog_AverageDailyPlaytime {
             get {
                 return ResourceManager.GetString("PlayTimeStatsDialog_AverageDailyPlaytime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Day Starts at 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_DayStartsAt {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_DayStartsAt", resourceCulture);
             }
         }
         
@@ -5520,6 +6131,15 @@ namespace Starward.Language {
         public static string PlayTimeStatsDialog_PlaytimeStatistics {
             get {
                 return ResourceManager.GetString("PlayTimeStatsDialog_PlaytimeStatistics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Set the offset relative to the local time zone to align the server time. 的本地化字符串。
+        /// </summary>
+        public static string PlayTimeStatsDialog_SetTheOffsetRelativeToTheLocalTimeZoneToAlignTheServerTime {
+            get {
+                return ResourceManager.GetString("PlayTimeStatsDialog_SetTheOffsetRelativeToTheLocalTimeZoneToAlignTheServerTime", resourceCulture);
             }
         }
         
@@ -5619,6 +6239,150 @@ namespace Starward.Language {
         public static string PreDownloadDialog_StartPreInstall {
             get {
                 return ResourceManager.GetString("PreDownloadDialog_StartPreInstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Closing the window will interrupt the current task. Continue? 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_CloseConfirmContent {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_CloseConfirmContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Close and interrupt 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_CloseConfirmPrimary {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_CloseConfirmPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Task is running 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_CloseConfirmTitle {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_CloseConfirmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge completed 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Completed {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Completed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Installed version 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_InstalledVersion {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_InstalledVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Loading games... 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Loading {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Full new version 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_MergeFullVersion {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_MergeFullVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge mode 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_MergeMode {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_MergeMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 New files only 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_MergeNewFilesOnly {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_MergeNewFilesOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No installed games are currently in pre-download. 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_NoGames {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_NoGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No pre-download resource is available. 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_PredownloadNotAvailable {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_PredownloadNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Pre-download version 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_PredownloadVersion {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_PredownloadVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Remaining 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Remaining {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Remaining", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Speed 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Speed {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Speed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Start merge 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_StartMerge {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_StartMerge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Written 的本地化字符串。
+        /// </summary>
+        public static string PreMergeWindow_Written {
+            get {
+                return ResourceManager.GetString("PreMergeWindow_Written", resourceCulture);
             }
         }
         
@@ -7270,6 +8034,33 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Cleaning 的本地化字符串。
+        /// </summary>
+        public static string StartGameButton_Cleaning {
+            get {
+                return ResourceManager.GetString("StartGameButton_Cleaning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Coming Soon 的本地化字符串。
+        /// </summary>
+        public static string StartGameButton_ComingSoon {
+            get {
+                return ResourceManager.GetString("StartGameButton_ComingSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Hot Update 的本地化字符串。
+        /// </summary>
+        public static string StartGameButton_HotUpdate {
+            get {
+                return ResourceManager.GetString("StartGameButton_HotUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 In Queue 的本地化字符串。
         /// </summary>
         public static string StartGameButton_InQueue {
@@ -7293,6 +8084,24 @@ namespace Starward.Language {
         public static string StartGameButton_ResumeDownload {
             get {
                 return ResourceManager.GetString("StartGameButton_ResumeDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Step {0}/{1} 的本地化字符串。
+        /// </summary>
+        public static string StartGameButton_StepProgress {
+            get {
+                return ResourceManager.GetString("StartGameButton_StepProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Update Plugin 的本地化字符串。
+        /// </summary>
+        public static string StartGameButton_UpdatePlugin {
+            get {
+                return ResourceManager.GetString("StartGameButton_UpdatePlugin", resourceCulture);
             }
         }
         
@@ -7455,6 +8264,24 @@ namespace Starward.Language {
         public static string ToolboxSetting_GachaRecordsImportExport {
             get {
                 return ResourceManager.GetString("ToolboxSetting_GachaRecordsImportExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge pre-download files 的本地化字符串。
+        /// </summary>
+        public static string ToolboxSetting_GameInstallExtern {
+            get {
+                return ResourceManager.GetString("ToolboxSetting_GameInstallExtern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Merge pre-download files into the staging folder without modifying the installed game. 的本地化字符串。
+        /// </summary>
+        public static string ToolboxSetting_GameInstallExternDescription {
+            get {
+                return ResourceManager.GetString("ToolboxSetting_GameInstallExternDescription", resourceCulture);
             }
         }
         
@@ -7983,6 +8810,366 @@ namespace Starward.Language {
         }
         
         /// <summary>
+        ///   查找类似 Account removed 的本地化字符串。
+        /// </summary>
+        public static string Widget_AccountRemoved {
+            get {
+                return ResourceManager.GetString("Widget_AccountRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Background character images 的本地化字符串。
+        /// </summary>
+        public static string Widget_BackgroundCharacterImages {
+            get {
+                return ResourceManager.GetString("Widget_BackgroundCharacterImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 If none is selected, the first image is used. With multiple selected, a different image is picked each time the card refreshes. 的本地化字符串。
+        /// </summary>
+        public static string Widget_BackgroundSelectionHint {
+            get {
+                return ResourceManager.GetString("Widget_BackgroundSelectionHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Blind Box 的本地化字符串。
+        /// </summary>
+        public static string Widget_BlindBox {
+            get {
+                return ResourceManager.GetString("Widget_BlindBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Bounty 的本地化字符串。
+        /// </summary>
+        public static string Widget_Bounty {
+            get {
+                return ResourceManager.GetString("Widget_Bounty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a game 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAGame {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a game above first. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAGameAboveFirst {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAGameAboveFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose a game, then choose one of its accounts. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAGameThenChooseOneOfItsAccounts {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAGameThenChooseOneOfItsAccounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose an account 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAnAccount {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAnAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Choose another game 的本地化字符串。
+        /// </summary>
+        public static string Widget_ChooseAnotherGame {
+            get {
+                return ResourceManager.GetString("Widget_ChooseAnotherGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Claimed 的本地化字符串。
+        /// </summary>
+        public static string Widget_Claimed {
+            get {
+                return ResourceManager.GetString("Widget_Claimed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cooling down 的本地化字符串。
+        /// </summary>
+        public static string Widget_CoolingDown {
+            get {
+                return ResourceManager.GetString("Widget_CoolingDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Current game:  的本地化字符串。
+        /// </summary>
+        public static string Widget_CurrentGame {
+            get {
+                return ResourceManager.GetString("Widget_CurrentGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Daily Commission complete 的本地化字符串。
+        /// </summary>
+        public static string Widget_DailyCommissionComplete {
+            get {
+                return ResourceManager.GetString("Widget_DailyCommissionComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Daily note unavailable 的本地化字符串。
+        /// </summary>
+        public static string Widget_DailyNoteUnavailable {
+            get {
+                return ResourceManager.GetString("Widget_DailyNoteUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to load background images. 的本地化字符串。
+        /// </summary>
+        public static string Widget_FailedToLoadBackgroundImages {
+            get {
+                return ResourceManager.GetString("Widget_FailedToLoadBackgroundImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Full at  的本地化字符串。
+        /// </summary>
+        public static string Widget_FullAt {
+            get {
+                return ResourceManager.GetString("Widget_FullAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Fully recovered 的本地化字符串。
+        /// </summary>
+        public static string Widget_FullyRecovered {
+            get {
+                return ResourceManager.GetString("Widget_FullyRecovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Genshin 的本地化字符串。
+        /// </summary>
+        public static string Widget_Genshin {
+            get {
+                return ResourceManager.GetString("Widget_Genshin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Loading daily note... 的本地化字符串。
+        /// </summary>
+        public static string Widget_LoadingDailyNote {
+            get {
+                return ResourceManager.GetString("Widget_LoadingDailyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Membership 的本地化字符串。
+        /// </summary>
+        public static string Widget_Membership {
+            get {
+                return ResourceManager.GetString("Widget_Membership", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Next 的本地化字符串。
+        /// </summary>
+        public static string Widget_Next {
+            get {
+                return ResourceManager.GetString("Widget_Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No background images available. 的本地化字符串。
+        /// </summary>
+        public static string Widget_NoBackgroundImagesAvailable {
+            get {
+                return ResourceManager.GetString("Widget_NoBackgroundImagesAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 No game account 的本地化字符串。
+        /// </summary>
+        public static string Widget_NoGameAccount {
+            get {
+                return ResourceManager.GetString("Widget_NoGameAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Open Starward, bind a HoYoLAB account and refresh the daily note first. 的本地化字符串。
+        /// </summary>
+        public static string Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst {
+            get {
+                return ResourceManager.GetString("Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Parametric Transformer 的本地化字符串。
+        /// </summary>
+        public static string Widget_ParametricTransformer {
+            get {
+                return ResourceManager.GetString("Widget_ParametricTransformer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Ready 的本地化字符串。
+        /// </summary>
+        public static string Widget_Ready {
+            get {
+                return ResourceManager.GetString("Widget_Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Reserve Power 的本地化字符串。
+        /// </summary>
+        public static string Widget_ReservePower {
+            get {
+                return ResourceManager.GetString("Widget_ReservePower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Ridu Weekly 的本地化字符串。
+        /// </summary>
+        public static string Widget_RiduWeekly {
+            get {
+                return ResourceManager.GetString("Widget_RiduWeekly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Star Rail 的本地化字符串。
+        /// </summary>
+        public static string Widget_StarRail {
+            get {
+                return ResourceManager.GetString("Widget_StarRail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Starward · Daily Note 的本地化字符串。
+        /// </summary>
+        public static string Widget_StarwardDailyNote {
+            get {
+                return ResourceManager.GetString("Widget_StarwardDailyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Starward data service is not available. 的本地化字符串。
+        /// </summary>
+        public static string Widget_StarwardDataServiceIsNotAvailable {
+            get {
+                return ResourceManager.GetString("Widget_StarwardDataServiceIsNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This account no longer exists. Remove and re-add the widget to choose another account. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount {
+            get {
+                return ResourceManager.GetString("Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This game has no available accounts. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ThisGameHasNoAvailableAccounts {
+            get {
+                return ResourceManager.GetString("Widget_ThisGameHasNoAvailableAccounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 This server does not support daily notes. 的本地化字符串。
+        /// </summary>
+        public static string Widget_ThisServerDoesNotSupportDailyNotes {
+            get {
+                return ResourceManager.GetString("Widget_ThisServerDoesNotSupportDailyNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Unclaimed 的本地化字符串。
+        /// </summary>
+        public static string Widget_Unclaimed {
+            get {
+                return ResourceManager.GetString("Widget_Unclaimed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Updated  的本地化字符串。
+        /// </summary>
+        public static string Widget_Updated {
+            get {
+                return ResourceManager.GetString("Widget_Updated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Video Store 的本地化字符串。
+        /// </summary>
+        public static string Widget_VideoStore {
+            get {
+                return ResourceManager.GetString("Widget_VideoStore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Weekly Boss Discounts 的本地化字符串。
+        /// </summary>
+        public static string Widget_WeeklyBossDiscounts {
+            get {
+                return ResourceManager.GetString("Widget_WeeklyBossDiscounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ZZZ 的本地化字符串。
+        /// </summary>
+        public static string Widget_ZZZ {
+            get {
+                return ResourceManager.GetString("Widget_ZZZ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Export to Folder 的本地化字符串。
         /// </summary>
         public static string ZZZGachaInfoWindow_ExportToFolder {
@@ -8020,9 +9207,8 @@ namespace Starward.Language {
         
         /// <summary>
         ///   查找类似 This tool is used to update item images in Zenless Zone Zero gacha records.
-        ///Click &quot;Miyoushe&quot; or &quot;HoYoLAB&quot; in the top left corner, log in, and wait for the data to be retrieved. If logging in via HoYoLAB, you also need to click &quot;Fetch Data for All Languages&quot;.
-        ///After retrieving the data, you can save it to the database in any language or export it to a folder.
-        ///You are welcome to submit the exported data to the following repository: 的本地化字符串。
+        ///Click &quot;Miyoushe&quot; or &quot;HoYoLAB&quot; in the top left corner, log in, and wait for the data to be retrieved.
+        ///After retrieving the data, you can save it to the database in any language or export it to a folder. 的本地化字符串。
         /// </summary>
         public static string ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide {
             get {

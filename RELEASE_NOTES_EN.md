@@ -1,4 +1,28 @@
-# Starward 0.18.2 fix mod
+# Starward 0.19.4 fix mod
+
+- Includes upstream Petit Planet announcements and Planet Card, the fullscreen cursor option, the HoYoverse Pass authorized launch fix, and HDD installation concurrency limits.
+- Applies the upstream day-start correction to the fork's precise local-time aggregation and year picker.
+- Preserves HoYoLAB scheduling, Nexus Anima, localization, Star Rail changes, and the separately signed Windows 11 widgets package.
+
+## Archive: Starward 0.19.3 fix mod
+
+- Includes the upstream game-update fixes and the Windows 11 Daily Note widget.
+- Preserves the fork's HoYoLAB scheduling, Nexus Anima support, playtime calendar, localization, Star Rail interface changes, and warp statistics.
+- HoYoverse Pass sign-in still uses the upstream implementation.
+
+## Archive: Starward 0.19.2 fix mod
+
+- Includes the upstream fixes for international HSR `-10001`, Genshin HDR settings, and the Pass account display when switching games.
+- Preserves the 0.19.1 fork features and fixes for legacy wish imports, startup backgrounds, saved-session selection, and the public Genshin manifest request.
+
+## Archive: Starward 0.19.1 fix mod
+
+- Based on [upstream Starward 0.19.1](https://github.com/Scighost/Starward/releases/tag/0.19.1), including its fixes for international sign-in, Honkai Impact 3rd pre-download, and playtime tracking.
+- Uses only the upstream HoYoverse Pass implementation. The experimental hotfix remains in Git history and is not built.
+- Retains Nexus Anima, HoYoLAB auto-refresh, the yearly playtime calendar, localized durations, HSR and gacha layout fixes, and Genshin spending-history URL compatibility.
+- Preserves existing HoYoLAB auto-refresh settings and timestamps when migrating an older database. It does not recover settings lost in an earlier migration.
+
+## Archive: Starward 0.18.2 fix mod
 
 Based on the official **Starward 0.18.2** release.
 

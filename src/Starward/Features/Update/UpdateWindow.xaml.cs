@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
@@ -7,9 +7,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.Web.WebView2.Core;
 using NuGet.Versioning;
-using Starward.Features.RPC;
 using Starward.Features.Setting;
-using Starward.Frameworks;
 using Starward.Setup.Core;
 using Starward.Setup.Core.Github;
 using System;
@@ -30,7 +28,7 @@ using Windows.System;
 namespace Starward.Features.Update;
 
 [INotifyPropertyChanged]
-public sealed partial class UpdateWindow : WindowEx
+public sealed partial class UpdateWindow : WindowBase
 {
 
 
@@ -140,6 +138,7 @@ public sealed partial class UpdateWindow : WindowEx
     {
         _timer.Stop();
         _timer.Tick -= _timer_Tick;
+        _updateCts?.Cancel();
         _updateService.StopUpdate();
         WeakReferenceMessenger.Default.UnregisterAll(this);
         this.Closed -= UpdateWindow_Closed;
@@ -256,6 +255,7 @@ public sealed partial class UpdateWindow : WindowEx
                     CancellationToken cancellationToken = _updateCts.Token;
                     IsProgressTextVisible = true;
                     IsProgressBarVisible = true;
+                    ProgressBar_Update.IsIndeterminate = true;
 
                     var task = _setupService.UpdateAsync(NewVersion, cancellationToken);
 
@@ -264,12 +264,14 @@ public sealed partial class UpdateWindow : WindowEx
                     {
                         if (_setupService.SetupTotalBytes > 0)
                         {
+                            ProgressBar_Update.IsIndeterminate = false;
                             TextBlock_Bytes.Text = $"{_setupService.SetupDownloadBytes / MB:F2}/{_setupService.SetupTotalBytes / MB:F2} MB";
                             ProgressBar_Update.Value = _setupService.SetupDownloadBytes * 100.0 / _setupService.SetupTotalBytes;
                         }
                         await Task.Delay(100);
                     }
                     await task;
+                    ProgressBar_Update.IsIndeterminate = false;
                     Button_Restart.IsEnabled = true;
                     IsProgressTextVisible = false;
                     IsProgressBarVisible = false;
@@ -283,20 +285,30 @@ public sealed partial class UpdateWindow : WindowEx
         }
         catch (OperationCanceledException)
         {
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
             ErrorMessage = Lang.GachaLogPage_OperationCanceled;
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Update now");
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            ErrorMessage = ex.Message;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
     }
 
@@ -401,7 +413,6 @@ public sealed partial class UpdateWindow : WindowEx
         AppConfig.IgnoreVersion = null;
         Button_UpdateNow.Visibility = Visibility.Collapsed;
         Button_Restart.Visibility = Visibility.Visible;
-        AppConfig.GetService<RpcService>().KeepRunningOnExited(false, noLongerChange: true);
         if (AutoRestartWhenUpdateFinished && !skipRestart)
         {
             Restart();
@@ -642,7 +653,7 @@ public sealed partial class UpdateWindow : WindowEx
     private async Task<string> RenderMarkdownAsync(string markdown)
     {
         string html = await _releaseClient.RenderGithubMarkdownAsync(markdown);
-        var cssFile = Path.Combine(AppContext.BaseDirectory, @"Assets\CSS\github-markdown.css");
+        var cssFile = Path.Combine(AppContext.BaseDirectory, @"Assets\Web\github-markdown.css");
         string? css = null;
         if (File.Exists(cssFile))
         {
@@ -651,7 +662,7 @@ public sealed partial class UpdateWindow : WindowEx
         }
         else
         {
-            css = """<link href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css" type="text/css" rel="stylesheet" />""";
+            css = """<link href="https://starward-static.scighost.com/resource/web/github-markdown.css" type="text/css" rel="stylesheet" />""";
         }
         return $$"""
             <!DOCTYPE html>

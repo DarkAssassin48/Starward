@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.Graphics.Canvas;
@@ -10,7 +10,6 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Hosting;
 using Starward.Features.Setting;
-using Starward.Frameworks;
 using Starward.Helpers;
 using System;
 using System.Diagnostics;
@@ -29,12 +28,12 @@ using Windows.System;
 namespace Starward.Features.Screenshot;
 
 [INotifyPropertyChanged]
-public sealed partial class ScreenCaptureInfoWindow : WindowEx
+public sealed partial class ScreenCaptureInfoWindow : WindowBase
 {
 
     private const int WindowWidth = 320;
 
-    private const int WindowHeight = 100;
+    private const int WindowHeight = 124;
 
     private readonly ILogger<ScreenCaptureInfoWindow> _logger = AppConfig.GetLogger<ScreenCaptureInfoWindow>();
 
@@ -78,6 +77,7 @@ public sealed partial class ScreenCaptureInfoWindow : WindowEx
         this.Closed -= ScreenCaptureInfoWindow_Closed;
         Button_OpenImage.Click -= Button_OpenImage_Click;
         Button_OpenLog.Click -= Button_OpenLog_Click;
+        Button_Close.Click -= Button_Close_Click;
         _imageViewWindow2 = null;
     }
 
@@ -522,6 +522,16 @@ public sealed partial class ScreenCaptureInfoWindow : WindowEx
                     await HideWindowAsync(_openImageCancellationToken);
                 }
             }
+        }
+        catch { }
+    }
+
+
+    private async void Button_Close_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await HideWindowAsync(_openImageCancellationToken);
         }
         catch { }
     }

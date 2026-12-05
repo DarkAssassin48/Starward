@@ -26,6 +26,7 @@ jobs:
     needs: regression-tests
     runs-on: windows-2025-vs2026
     strategy:
+      fail-fast: false
       matrix:
         configuration: [Debug, Release]
         platform: [x64, arm64]
@@ -55,8 +56,20 @@ jobs:
         $sha = "${{ steps.sha.outputs.sha }}"
         New-Item -Path "build/Starward/" -Type Directory
         msbuild src/Starward.Launcher "-property:Configuration=$env:Configuration;Platform=$env:Platform;OutDir=$(Resolve-Path "build/Starward/")"
-        dotnet publish src/Starward -c $env:Configuration -r "win-$env:Platform" -o "build/Starward/app-build.$sha" -p:Platform=$env:Platform -p:Version="0.0.1-build.$sha" -p:DefineConstants=DONOT_CHECK_UPDATE
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        dotnet publish src/Starward -c $env:Configuration -r "win-$env:Platform" -o "build/Starward/app-build.$sha" -p:Platform=$env:Platform -p:Version="0.0.1-build.$sha" -p:StarwardDisableUpdateCheck=true -p:StarwardForkWidgetPackage=true
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Set-Content "build/Starward/version.ini" -Value "version=build.$sha"
+
+    - name: Build the fork's Windows 11 widget package
+      run: |
+        $sha = "${{ steps.sha.outputs.sha }}"
+        $baseline = (Get-Content docs/mod-maintenance/manifest.json -Raw | ConvertFrom-Json).current_baseline.version
+        # Execute the packer on the x64 runner, not on the target architecture.
+        dotnet run --file publish.cs --arch x64 -p:Platform=AnyCPU -- widget-package --version "$baseline.${{ github.run_number }}" --app-dir "build/Starward/app-build.$sha"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Copy-Item scripts/Register-StarwardForkWidgets.ps1 build/Starward/
+        Copy-Item docs/mod-maintenance/windows-11-widgets.md build/Starward/
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7

@@ -1,10 +1,9 @@
 #:property BuiltInComInteropSupport = true
-#:package Microsoft.Extensions.Configuration.Binder@10.0.8
-#:package Microsoft.Extensions.Configuration.CommandLine@10.0.8
-#:package Polly@8.6.6
-#:package SharpSevenZip@2.0.47
-#:package System.IO.Hashing@10.0.8
-#:package ZstdSharp.Port@0.8.8
+#:package Microsoft.Extensions.Configuration.Binder@11.0.0
+#:package Microsoft.Extensions.Configuration.CommandLine@11.0.0
+#:package Polly@8.9.1
+#:package SharpSevenZip@2.0.130
+#:package System.IO.Hashing@11.0.0
 #:project src/Starward.Setup.Core/Starward.Setup.Core.csproj
 
 using Microsoft.Extensions.Configuration;
@@ -18,10 +17,15 @@ using System.IO.Compression;
 using System.IO.Hashing;
 using System.Net;
 using System.Net.Http.Json;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
+using System.Xml.Linq;
 
 
 const string UrlPrefix = "https://starward-static.scighost.com/release";
@@ -34,6 +38,7 @@ var knownCommands = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     "pack",
     "manifest",
     "merge",
+    "widget-package",
 };
 
 string command = "full";
@@ -49,7 +54,7 @@ if (args.Length > 0 && !args[0].StartsWith('-'))
     else
     {
         Console.ForegroundColor = ConsoleColor.Red;
-        Console.WriteLine($"Error: Unknown subcommand '{args[0]}'. Supported subcommands: res, compile, pack, manifest, merge.");
+        Console.WriteLine($"Error: Unknown subcommand '{args[0]}'. Supported subcommands: res, compile, pack, manifest, merge, widget-package.");
         Console.ResetColor();
         return 0;
     }
@@ -62,14 +67,16 @@ if (string.Equals(command, "res", StringComparison.OrdinalIgnoreCase))
     bool noBuild = config.GetValue<bool>("no-build");
     string tag = config.GetValue<string>("tag") ?? DateTimeOffset.UtcNow.ToString("yyyy.MMdd.HHmm");
 
-    if (File.Exists("src/Starward.Setup/Assets/Starward.7z"))
-    {
-        File.Delete("src/Starward.Setup/Assets/Starward.7z");
-    }
-
     if (!noBuild)
     {
+        if (File.Exists("src/Starward.Setup/Assets/Starward.7z"))
+        {
+            File.Delete("src/Starward.Setup/Assets/Starward.7z");
+        }
+
         Environment.SetEnvironmentVariable("PATH", Environment.GetEnvironmentVariable("PATH") + @";C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\");
+
+        await Process.Start("dotnet", "restore src/Starward/Starward.csproj").EnsureExitSuccessAsync();
 
         await Process.Start("dotnet", $"publish src/Starward.Setup -o publish/pub_res/ -r win-x64 -p:Version={tag}").EnsureExitSuccessAsync();
         File.Move("publish/pub_res/Starward.Setup.exe", $"publish/pub_res/Starward.Setup_x64_{tag}.exe", true);
@@ -120,7 +127,7 @@ if (string.Equals(command, "res", StringComparison.OrdinalIgnoreCase))
             Size = new FileInfo($"publish/pub_res/Starward_arm64_{tag}.exe").Length,
             Hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes($"publish/pub_res/Starward_arm64_{tag}.exe"))),
             Url = $"{UrlPrefix}/pub_res/Starward_arm64_{tag}.exe",
-        }
+        },
     };
 
     byte[] buildResJsonBytes = JsonSerializer.SerializeToUtf8Bytes(buildRes, JsonContext.Default.BuildResource);
@@ -131,6 +138,32 @@ if (string.Equals(command, "res", StringComparison.OrdinalIgnoreCase))
 }
 
 string? version = config.GetValue<string>("version");
+
+if (command is "widget-package")
+{
+    string? appDirectory = config.GetValue<string>("app-dir");
+    if (string.IsNullOrWhiteSpace(version) || string.IsNullOrWhiteSpace(appDirectory))
+    {
+        Console.Error.WriteLine("Usage: dotnet run publish.cs -- widget-package --version <version> --app-dir <published fork app directory>");
+        return 1;
+    }
+
+    appDirectory = Path.GetFullPath(appDirectory);
+    if (!File.Exists(Path.Combine(appDirectory, "Starward.exe")))
+    {
+        throw new FileNotFoundException("The published fork executable was not found.", Path.Combine(appDirectory, "Starward.exe"));
+    }
+    if (!IsForkWidgetBuild(Path.Combine(appDirectory, "Starward.dll")))
+    {
+        throw new InvalidOperationException("Publish Starward with -p:StarwardForkWidgetPackage=true before building the fork widget package.");
+    }
+    string packagePath = await BuildIdentityPackageAsync(version, appDirectory, appDirectory, forkWidgets: true);
+    await RunToolAsync("pwsh.exe",
+        ["-NoProfile", "-File", Path.GetFullPath("scripts/Sign-StarwardForkWidgetPackage.ps1"),
+         "-PackagePath", packagePath, "-SignToolPath", FindSdkTool("signtool.exe"), "-Publisher", ForkWidgetPackageIdentity.Publisher]);
+    return 0;
+}
+
 bool rawEnableDiff = config.GetValue<bool>("diff");
 string? rawArchOption = config.GetValue<string>("arch");
 
@@ -209,25 +242,36 @@ if (doMerge && !doCompile && !doPackage && !doManifest)
 }
 
 
+var _client = new BuildClient();
+
+
 if (doCompile)
 {
+    List<string> appPaths = [];
+
     foreach (var arch in targetArchitectures)
     {
         string archName = arch.ToLower();
         string archPath = $"publish/{archName}";
+        string appPath = $"{archPath}/Starward/app-{version}";
         if (Directory.Exists(archPath))
         {
             Directory.Delete(archPath, true);
         }
 
         Console.WriteLine($"Building {archName} release...");
-        await Process.Start("dotnet", $"publish src/Starward -c Release -r win-{archName} -o {archPath}/Starward/app-{version} -p:Platform={archName} -p:Version={version}").EnsureExitSuccessAsync();
+        await Process.Start("dotnet", $"publish src/Starward -c Release -r win-{archName} -o {appPath} -p:Platform={archName} -p:Version={version}").EnsureExitSuccessAsync();
         await File.WriteAllTextAsync($"{archPath}/Starward/version.ini", $"version={version}");
+        appPaths.Add(Path.GetFullPath(appPath));
+    }
+
+    string msixPath = await BuildIdentityPackageAsync(version, appPaths[0], "publish/package");
+    foreach (string appPath in appPaths)
+    {
+        File.Copy(msixPath, Path.Combine(appPath, "Starward.Package.msix"), true);
     }
 }
 
-
-var _client = new BuildClient();
 
 BuildResource? buildResource = null;
 if (doPackage || doManifest)
@@ -277,11 +321,457 @@ return 0;
 
 
 
+async Task<string> BuildIdentityPackageAsync(string releaseVersion, string appOutputDirectory, string outputDirectory, bool forkWidgets = false)
+{
+    string msixVersion = ToMsixVersion(releaseVersion);
+    string stringsRoot = Path.GetFullPath("src/Starward/Strings");
+    string screenshotPath = Path.Combine(appOutputDirectory, "Assets", "Widget", "WidgetScreenshot.png");
+    string iconPath = Path.Combine(appOutputDirectory, "Assets", "icon.png");
+    outputDirectory = Path.GetFullPath(outputDirectory);
+    Directory.CreateDirectory(outputDirectory);
+
+    if (!Directory.Exists(stringsRoot))
+    {
+        throw new Exception($"Widget string resources were not found: {stringsRoot}");
+    }
+    if (!File.Exists(screenshotPath))
+    {
+        throw new Exception($"Widget screenshot was not found: {screenshotPath}");
+    }
+    if (!File.Exists(iconPath))
+    {
+        throw new Exception($"Package icon was not found in the published app output: {iconPath}");
+    }
+
+    string[] resourceFiles = Directory.GetFiles(stringsRoot, "Resources.resw", SearchOption.AllDirectories)
+                                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+                                      .ToArray();
+    if (resourceFiles.Length == 0)
+    {
+        throw new Exception($"No Resources.resw files were found under: {stringsRoot}");
+    }
+
+    string makePri = FindSdkTool("makepri.exe");
+    string makeAppx = FindSdkTool("makeappx.exe");
+    string stageRoot = forkWidgets ? outputDirectory : Path.GetTempPath();
+    string priStage = Path.Combine(stageRoot, "Starward.Package.Pri." + Guid.NewGuid().ToString("N"));
+    string packageStage = Path.Combine(stageRoot, "Starward.Package.Build." + Guid.NewGuid().ToString("N"));
+
+    Console.WriteLine($"Building identity package {msixVersion}...");
+    try
+    {
+        Directory.CreateDirectory(priStage);
+
+        string stageAssets = Path.Combine(priStage, "Assets", "Widget");
+        Directory.CreateDirectory(stageAssets);
+        File.Copy(screenshotPath, Path.Combine(stageAssets, "WidgetScreenshot.png"), true);
+
+        // Absolute .resw paths are indexed by the RESW indexer. The screenshot
+        // must be relative to the index root, so it stays in the staging folder.
+        string[] resfileLines = [.. resourceFiles, "Assets\\Widget\\WidgetScreenshot.png"];
+        await File.WriteAllLinesAsync(Path.Combine(priStage, "resources.resfiles"), resfileLines, new UTF8Encoding(false));
+
+        string priConfig = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources targetOsVersion="10.0.0" majorVersion="1">
+              <index root="\" startIndexAt="resources.resfiles">
+                <default>
+                  <qualifier name="Language" value="en-US" />
+                  <qualifier name="Contrast" value="standard" />
+                  <qualifier name="Scale" value="200" />
+                  <qualifier name="HomeRegion" value="001" />
+                  <qualifier name="TargetSize" value="256" />
+                  <qualifier name="LayoutDirection" value="LTR" />
+                  <qualifier name="DXFeatureLevel" value="DX9" />
+                  <qualifier name="Configuration" value="" />
+                  <qualifier name="AlternateForm" value="" />
+                  <qualifier name="Platform" value="UAP" />
+                </default>
+                <indexer-config type="RESW" convertDotsToSlashes="true" />
+                <indexer-config type="RESJSON" />
+                <indexer-config type="RESFILES" qualifierDelimiter="." />
+              </index>
+            </resources>
+            """;
+        await File.WriteAllTextAsync(Path.Combine(priStage, "priconfig.xml"), priConfig, new UTF8Encoding(false));
+
+        string priPath = Path.Combine(priStage, "resources.pri");
+        string priIndexName = forkWidgets ? ForkWidgetPackageIdentity.Name : "Starward";
+        await RunToolAsync(makePri, ["new", "/pr", priStage, "/cf", Path.Combine(priStage, "priconfig.xml"), "/of", priPath, "/in", priIndexName, "/o"]);
+
+        Directory.CreateDirectory(packageStage);
+        File.Copy(priPath, Path.Combine(packageStage, "resources.pri"));
+
+        // A sparse package must contain the file referenced by <Logo>; the
+        // manifest icons all point at the same app icon.
+        string packageAssets = Path.Combine(packageStage, "Assets");
+        Directory.CreateDirectory(packageAssets);
+        File.Copy(iconPath, Path.Combine(packageAssets, "icon.png"), true);
+
+        // The package manifest is embedded in this build script.
+        string manifestText = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <Package
+              xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+              xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+              xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+              xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+              xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+              xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+              xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+              IgnorableNamespaces="uap uap3 uap10 com rescap desktop6">
+
+              <Identity
+                Name="Scighost.Starward"
+                Publisher="CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US"
+                Version="1.0.0.0"
+                ProcessorArchitecture="neutral" />
+
+              <Properties>
+                <DisplayName>Starward</DisplayName>
+                <PublisherDisplayName>Scighost</PublisherDisplayName>
+                <Logo>Assets\icon.png</Logo>
+                <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+                <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+                <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+              </Properties>
+
+              <Resources>
+                <Resource Language="en-US" />
+                <Resource Language="de-DE" />
+                <Resource Language="es-ES" />
+                <Resource Language="id-ID" />
+                <Resource Language="it-IT" />
+                <Resource Language="ja-JP" />
+                <Resource Language="ko-KR" />
+                <Resource Language="ru-RU" />
+                <Resource Language="th-TH" />
+                <Resource Language="vi-VN" />
+                <Resource Language="zh-CN" />
+                <Resource Language="zh-TW" />
+                <Resource Language="zh-HK" />
+              </Resources>
+
+              <Dependencies>
+                <TargetDeviceFamily
+                  Name="Windows.Desktop"
+                  MinVersion="10.0.19041.0"
+                  MaxVersionTested="10.0.26100.0" />
+              </Dependencies>
+
+              <Capabilities>
+                <rescap:Capability Name="runFullTrust" />
+                <rescap:Capability Name="unvirtualizedResources" />
+                <Capability Name="internetClient" />
+              </Capabilities>
+
+              <Applications>
+                <Application
+                  Id="Starward"
+                  Executable="Starward.exe"
+                  uap10:TrustLevel="mediumIL"
+                  uap10:RuntimeBehavior="win32App">
+                  <uap:VisualElements
+                    AppListEntry="none"
+                    DisplayName="Starward"
+                    Description="Starward"
+                    BackgroundColor="transparent"
+                    Square150x150Logo="Assets\icon.png"
+                    Square44x44Logo="Assets\icon.png" />
+
+                  <Extensions>
+                    <com:Extension Category="windows.comServer">
+                      <com:ComServer>
+                        <com:ExeServer
+                          Executable="Starward.exe"
+                          Arguments="-WidgetComServer"
+                          DisplayName="ms-resource:Resources/WidgetComServerDisplayName">
+                          <com:Class
+                            Id="B6F3D1E2-8A4C-4F7B-9D2E-5C1A7E9B3D60"
+                            DisplayName="ms-resource:Resources/WidgetComServerDisplayName" />
+                        </com:ExeServer>
+                      </com:ComServer>
+                    </com:Extension>
+
+                    <uap3:Extension Category="windows.appExtension">
+                      <uap3:AppExtension
+                        Name="com.microsoft.windows.widgets"
+                        DisplayName="ms-resource:Resources/WidgetExtensionDisplayName"
+                        Id="StarwardWidgets">
+                        <uap3:Properties>
+                          <WidgetProvider>
+                            <ProviderIcons>
+                              <Icon Path="Assets\icon.png" />
+                            </ProviderIcons>
+                            <Activation>
+                              <CreateInstance ClassId="B6F3D1E2-8A4C-4F7B-9D2E-5C1A7E9B3D60" />
+                            </Activation>
+                            <Definitions>
+                              <Definition
+                                Id="Starward_RealtimeNotes"
+                                DisplayName="&#x200B;"
+                                Description="&#x200B;"
+                                AllowMultiple="true"
+                                AdditionalInfoUri="https://starward.scighost.com">
+                                <Capabilities>
+                                  <Capability>
+                                    <Size Name="medium" />
+                                  </Capability>
+                                </Capabilities>
+                                <ThemeResources>
+                                  <Icons>
+                                    <Icon Path="Assets\icon.png" />
+                                  </Icons>
+                                  <Screenshots>
+                                    <Screenshot Path="Assets\Widget\WidgetScreenshot.png"
+                                      DisplayAltText="Starward" />
+                                  </Screenshots>
+                                  <DarkMode />
+                                  <LightMode />
+                                </ThemeResources>
+                              </Definition>
+                            </Definitions>
+                          </WidgetProvider>
+                        </uap3:Properties>
+                      </uap3:AppExtension>
+                    </uap3:Extension>
+                  </Extensions>
+                </Application>
+              </Applications>
+            </Package>
+            """;
+        var versionPattern = new Regex("(<Identity\\b[^>]*\\bVersion=\")[^\"]*(\")", RegexOptions.CultureInvariant);
+        if (!versionPattern.IsMatch(manifestText))
+        {
+            throw new Exception("The Identity element with a Version attribute was not found in the embedded package manifest.");
+        }
+        manifestText = versionPattern.Replace(manifestText, match => match.Groups[1].Value + msixVersion + match.Groups[2].Value, 1);
+        if (forkWidgets)
+        {
+            XDocument manifest = XDocument.Parse(manifestText);
+            XNamespace root = "http://schemas.microsoft.com/appx/manifest/foundation/windows10";
+            XNamespace uap = "http://schemas.microsoft.com/appx/manifest/uap/windows10";
+            XNamespace uap3 = "http://schemas.microsoft.com/appx/manifest/uap/windows10/3";
+            XNamespace com = "http://schemas.microsoft.com/appx/manifest/com/windows10";
+            var identity = manifest.Root!.Element(root + "Identity")!;
+            identity.SetAttributeValue("Name", ForkWidgetPackageIdentity.Name);
+            identity.SetAttributeValue("Publisher", ForkWidgetPackageIdentity.Publisher);
+            var properties = manifest.Root.Element(root + "Properties")!;
+            properties.Element(root + "DisplayName")!.Value = ForkWidgetPackageIdentity.DisplayName;
+            properties.Element(root + "PublisherDisplayName")!.Value = "DarkAssassin48";
+            var visualElements = manifest.Descendants(uap + "VisualElements").Single();
+            visualElements.SetAttributeValue("DisplayName", ForkWidgetPackageIdentity.DisplayName);
+            visualElements.SetAttributeValue("Description", ForkWidgetPackageIdentity.DisplayName);
+            manifest.Descendants(uap3 + "AppExtension").Single().SetAttributeValue("DisplayName", ForkWidgetPackageIdentity.DisplayName);
+            manifest.Descendants(com + "Class").Single().SetAttributeValue("Id", ForkWidgetPackageIdentity.Clsid);
+            manifest.Descendants(root + "CreateInstance").Single().SetAttributeValue("ClassId", ForkWidgetPackageIdentity.Clsid);
+            // Unprefixed widget elements inherit the package's default namespace.
+            manifestText = manifest.Declaration + Environment.NewLine + manifest;
+
+            var widgetAssets = Path.Combine(packageAssets, "Widget");
+            Directory.CreateDirectory(widgetAssets);
+            File.Copy(screenshotPath, Path.Combine(widgetAssets, "WidgetScreenshot.png"));
+        }
+        await File.WriteAllTextAsync(Path.Combine(packageStage, "AppxManifest.xml"), manifestText, new UTF8Encoding(false));
+
+        string msixPath = Path.Combine(outputDirectory, forkWidgets ? ForkWidgetPackageIdentity.FileName : "Starward.Package.msix");
+        if (File.Exists(msixPath))
+        {
+            File.Delete(msixPath);
+        }
+
+        await RunToolAsync(makeAppx, ["pack", "/d", packageStage, "/p", msixPath, "/nv"]);
+        if (!File.Exists(msixPath))
+        {
+            throw new Exception($"Identity package was not created: {msixPath}");
+        }
+
+        Console.WriteLine($"Identity package: {msixPath}");
+        Console.WriteLine("--------------------");
+        return msixPath;
+    }
+    finally
+    {
+        TryDeleteDirectory(priStage);
+        TryDeleteDirectory(packageStage);
+    }
+}
+
+
+static void TryDeleteDirectory(string path)
+{
+    try
+    {
+        if (Directory.Exists(path))
+        {
+            Directory.Delete(path, true);
+        }
+    }
+    catch
+    {
+    }
+}
+
+static bool IsForkWidgetBuild(string path)
+{
+    using var stream = File.OpenRead(path);
+    using var pe = new PEReader(stream);
+    var metadata = pe.GetMetadataReader();
+    foreach (var handle in metadata.GetAssemblyDefinition().GetCustomAttributes())
+    {
+        var attribute = metadata.GetCustomAttribute(handle);
+        if (attribute.Constructor.Kind != HandleKind.MemberReference ||
+            metadata.GetMemberReference((MemberReferenceHandle)attribute.Constructor).Parent is not { Kind: HandleKind.TypeReference } typeHandle)
+        {
+            continue;
+        }
+        var type = metadata.GetTypeReference((TypeReferenceHandle)typeHandle);
+        if (metadata.GetString(type.Namespace) == "System.Reflection" &&
+            metadata.GetString(type.Name) == "AssemblyMetadataAttribute")
+        {
+            var value = metadata.GetBlobReader(attribute.Value);
+            if (value.ReadUInt16() == 1 && value.ReadSerializedString() == "StarwardForkWidgetProvider" &&
+                value.ReadSerializedString() == "true")
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+static string FindSdkTool(string name)
+{
+    string programFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+    string programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+    foreach (string kitsRoot in new[]
+    {
+        Path.Combine(programFilesX86, "Windows Kits", "10", "bin"),
+        Path.Combine(programFiles, "Windows Kits", "10", "bin"),
+    })
+    {
+        if (!Directory.Exists(kitsRoot))
+        {
+            continue;
+        }
+
+        var versions = Directory.GetDirectories(kitsRoot)
+                                .Select(path => (Path: path, Name: Path.GetFileName(path)))
+                                .Where(x => Regex.IsMatch(x.Name, @"^\d+\.\d+\.\d+\.\d+$"))
+                                .OrderByDescending(x => Version.Parse(x.Name));
+        foreach (var version in versions)
+        {
+            foreach (string arch in new[] { "x64", "arm64" })
+            {
+                string candidate = Path.Combine(version.Path, arch, name);
+                if (File.Exists(candidate))
+                {
+                    return candidate;
+                }
+            }
+        }
+    }
+
+    string nugetRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages", "microsoft.windows.sdk.buildtools");
+    if (Directory.Exists(nugetRoot))
+    {
+        var versions = Directory.GetDirectories(nugetRoot)
+                                .OrderByDescending(x => x, StringComparer.OrdinalIgnoreCase);
+        foreach (string version in versions)
+        {
+            foreach (string arch in new[] { "x64", "arm64" })
+            {
+                string? candidate = Directory.EnumerateFiles(version, name, SearchOption.AllDirectories)
+                                             .FirstOrDefault(x => string.Equals(Path.GetFileName(Path.GetDirectoryName(x)), arch, StringComparison.OrdinalIgnoreCase));
+                if (candidate is not null)
+                {
+                    return candidate;
+                }
+            }
+        }
+    }
+
+    throw new Exception($"{name} was not found. Install the Windows SDK or restore Microsoft.Windows.SDK.BuildTools.");
+}
+
+
+static async Task RunToolAsync(string fileName, IEnumerable<string> arguments)
+{
+    var startInfo = new ProcessStartInfo
+    {
+        FileName = fileName,
+        UseShellExecute = false,
+        RedirectStandardOutput = true,
+        RedirectStandardError = true,
+    };
+    foreach (string argument in arguments)
+    {
+        startInfo.ArgumentList.Add(argument);
+    }
+
+    using var process = Process.Start(startInfo) ?? throw new Exception($"Failed to start {fileName}.");
+    Task<string> outputTask = process.StandardOutput.ReadToEndAsync();
+    Task<string> errorTask = process.StandardError.ReadToEndAsync();
+    await process.WaitForExitAsync();
+    string output = await outputTask;
+    string error = await errorTask;
+    if (process.ExitCode != 0)
+    {
+        throw new Exception($"{Path.GetFileName(fileName)} exited with code {process.ExitCode}.\n{output}\n{error}");
+    }
+}
+
+
+static string ToMsixVersion(string version)
+{
+    string core = version.Trim();
+    if (core.StartsWith("v", StringComparison.OrdinalIgnoreCase))
+    {
+        core = core[1..];
+    }
+
+    int separator = core.IndexOfAny(new[] { '-', '+' });
+    if (separator >= 0)
+    {
+        core = core[..separator];
+    }
+
+    string[] parts = core.Split('.');
+    if (parts.Length is < 1 or > 4)
+    {
+        throw new Exception($"Version '{version}' cannot be converted to a four-part MSIX version.");
+    }
+
+    List<int> values = [];
+    foreach (string part in parts)
+    {
+        if (!int.TryParse(part, out int value) || value < 0 || value > 65535)
+        {
+            throw new Exception($"Version '{version}' contains an invalid MSIX version part '{part}'.");
+        }
+        values.Add(value);
+    }
+
+    while (values.Count < 4)
+    {
+        values.Add(0);
+    }
+
+    return string.Join('.', values);
+}
+
+
 async Task CreatePackageAsync(string version, Architecture arch, InstallType type, ReleaseInfo release_info, bool enableDiff, bool doPackage, bool doManifest)
 {
     Console.WriteLine($"Creating package for ({version}, {arch}, {type})...");
 
     string rootPath = type is InstallType.Setup ? $"publish/{arch.ToLower()}/Starward/app-{version}/" : $"publish/{arch.ToLower()}/Starward/";
+
+    if (type is InstallType.Setup && !File.Exists(Path.Join(rootPath, "Starward.Package.msix")))
+    {
+        throw new Exception($"The compiled app folder does not contain Starward.Package.msix: {rootPath}. Run the compile command again so it can build the identity package.");
+    }
 
     // compress
     if (doPackage)
@@ -439,8 +929,15 @@ async Task<ReleaseManifest?> CreateManifestAsync(Architecture arch, InstallType 
             xxhash = Convert.ToHexStringLower(XxHash3.Hash(bytes));
             id = $"{xxhash}_{sha256}";
             idPath = Path.Join("publish/release/file/", id);
-            using var zstd = new ZstdSharp.Compressor(17);
-            byte[] zstdBytes = zstd.Wrap(await File.ReadAllBytesAsync(file)).ToArray();
+            byte[] zstdBytes;
+            using (var ms = new MemoryStream())
+            {
+                using (var zstd = new ZstandardStream(ms, new ZstandardCompressionOptions { Quality = 17 }, leaveOpen: true))
+                {
+                    await zstd.WriteAsync(bytes);
+                }
+                zstdBytes = ms.ToArray();
+            }
             try
             {
                 await File.WriteAllBytesAsync(idPath, zstdBytes);
@@ -917,14 +1414,20 @@ public class BuildClient
     public async Task<BuildResource> PrepareBuildResourceAsync()
     {
         Console.WriteLine("Preparing build resources...");
-        BuildResource? res = await _httpClient.GetFromJsonAsync("https://starward-release.scighost.com/release/pub_res/pub_res.json", JsonContext.Default.BuildResource)
-                           ?? throw new Exception("Failed to get build resource from server.");
+        BuildResource res = await GetBuildResourceAsync();
         Directory.CreateDirectory("publish/pub_res/");
         await DownloadFileAndCheckHashAsync(res.SetupX64.Url, "publish/pub_res/Starward.Setup_x64.exe", res.SetupX64.Hash);
         await DownloadFileAndCheckHashAsync(res.SetupArm64.Url, "publish/pub_res/Starward.Setup_arm64.exe", res.SetupArm64.Hash);
         await DownloadFileAndCheckHashAsync(res.LauncherX64.Url, "publish/pub_res/Starward_x64.exe", res.LauncherX64.Hash);
         await DownloadFileAndCheckHashAsync(res.LauncherArm64.Url, "publish/pub_res/Starward_arm64.exe", res.LauncherArm64.Hash);
         return res;
+    }
+
+
+    private async Task<BuildResource> GetBuildResourceAsync(CancellationToken cancellation = default)
+    {
+        return await _httpClient.GetFromJsonAsync("https://starward-release.scighost.com/release/pub_res/pub_res.json", JsonContext.Default.BuildResource, cancellation)
+               ?? throw new Exception("Failed to get build resource from server.");
     }
 
 
@@ -985,7 +1488,7 @@ public class BuildClient
             using HttpResponseMessage response = await _httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
             response.EnsureSuccessStatusCode();
             using var hs = await response.Content.ReadAsStreamAsync(token);
-            using var zstd = new ZstdSharp.DecompressionStream(hs);
+            using var zstd = new ZstandardStream(hs, System.IO.Compression.CompressionMode.Decompress);
             await zstd.CopyToAsync(fs, token);
             fs.SetLength(fs.Position);
             fs.Position = 0;
@@ -1076,7 +1579,6 @@ public class BuildResource
 
     [JsonPropertyName("setup-arm64")]
     public ReleaseSetup SetupArm64 { get; set; }
-
 }
 
 

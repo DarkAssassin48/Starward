@@ -2,6 +2,12 @@
   "schema_version": 3,
   "mod_name": "Starward fix mod",
   "release_name": "Starward 0.18.2 fix mod",
+  "current_baseline": {
+    "version": "0.19.4",
+    "commit": "eb044b1bbe80d9930ad7804e3dd88f1692ccf847",
+    "pull_request": 14,
+    "passport": "upstream"
+  },
   "upstream": {
     "repository": "Scighost/Starward",
     "baseline_version": "0.18.2",
