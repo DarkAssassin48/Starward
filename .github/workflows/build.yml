@@ -64,8 +64,9 @@ jobs:
     - name: Build the fork's Windows 11 widget package
       run: |
         $sha = "${{ steps.sha.outputs.sha }}"
+        $baseline = (Get-Content docs/mod-maintenance/manifest.json -Raw | ConvertFrom-Json).current_baseline.version
         # Execute the packer on the x64 runner, not on the target architecture.
-        dotnet run --file publish.cs --arch x64 -p:Platform=AnyCPU -- widget-package --version "0.19.3.${{ github.run_number }}" --app-dir "build/Starward/app-build.$sha"
+        dotnet run --file publish.cs --arch x64 -p:Platform=AnyCPU -- widget-package --version "$baseline.${{ github.run_number }}" --app-dir "build/Starward/app-build.$sha"
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Copy-Item scripts/Register-StarwardForkWidgets.ps1 build/Starward/
         Copy-Item docs/mod-maintenance/windows-11-widgets.md build/Starward/

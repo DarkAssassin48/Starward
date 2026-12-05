@@ -1,9 +1,16 @@
 # Starward fix mod — maintenance snapshot
 
+## Starward 0.19.4 port
+
+The current baseline is Starward 0.19.4 (`eb044b1bbe80d9930ad7804e3dd88f1692ccf847`).
+Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+
+- Preserve upstream's Petit Planet support, HDD installation limits and authorized HoYoverse Pass launch fix alongside the fork's separate Nexus Anima channel and HoYoLAB scheduling.
+- Apply the day-start correction to the fork's local calendar aggregation and retain the separate Windows 11 widget identity.
+
 ## Starward 0.19.3 port
 
-The current baseline is Starward 0.19.3 (`e4b0769a5525f26cf61af8c3c6f1a23c17136459`).
-Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+The previous baseline was Starward 0.19.3 (`e4b0769a5525f26cf61af8c3c6f1a23c17136459`).
 
 - Preserve upstream's game-update fixes, widget provider startup and widget services alongside the fork's startup and HoYoLAB scheduling.
 - Keep Windows CI regression tests and the update-disabled test builds, with upstream's checks for build command failures.

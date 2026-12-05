@@ -13,7 +13,7 @@
 Для артефактов CI пакет создаётся после `dotnet publish` с `-p:StarwardForkWidgetPackage=true`. Если собираете снаружи CI, передайте тот же флаг, затем выполните:
 
 ```powershell
-dotnet run publish.cs -- widget-package --version 0.19.3.1 --app-dir <папка-публикации-приложения>
+dotnet run publish.cs -- widget-package --version 0.19.4.1 --app-dir <папка-публикации-приложения>
 ```
 
 Этот режим использует Windows SDK для генерации PRI, упаковки и подписи MSIX. MSIX с поддержкой внешнего расположения не содержит сам лаунчер: он должен регистрироваться с `-ExternalLocation`, указывающим на соответствующую папку `app-build.*`.

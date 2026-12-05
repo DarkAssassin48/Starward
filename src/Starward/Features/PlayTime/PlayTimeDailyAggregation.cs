@@ -12,7 +12,7 @@ internal static class PlayTimeDailyAggregation
         long startMilliseconds,
         long endMilliseconds,
         TimeZoneInfo timeZone,
-        int localTimeOffsetHours = 0)
+        int dayStartHour = 0)
     {
         if (endMilliseconds <= startMilliseconds)
         {
@@ -21,7 +21,8 @@ internal static class PlayTimeDailyAggregation
 
         DateTimeOffset start = DateTimeOffset.FromUnixTimeMilliseconds(startMilliseconds);
         DateTimeOffset end = DateTimeOffset.FromUnixTimeMilliseconds(endMilliseconds);
-        int offset = localTimeOffsetHours is >= -23 and <= 23 ? localTimeOffsetHours : 0;
+        // A selected start of +04:00 labels 03:59 as the preceding day.
+        int offset = dayStartHour is >= -23 and <= 23 ? -dayStartHour : 0;
         while (start < end)
         {
             DateTime localDate = TimeZoneInfo.ConvertTime(start, timeZone).DateTime.AddHours(offset).Date;

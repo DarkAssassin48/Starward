@@ -1,4 +1,10 @@
-# Starward 0.19.3 fix mod
+# Starward 0.19.4 fix mod
+
+- Includes upstream Petit Planet announcements and Planet Card, the fullscreen cursor option, the HoYoverse Pass authorized launch fix, and HDD installation concurrency limits.
+- Applies the upstream day-start correction to the fork's precise local-time aggregation and year picker.
+- Preserves HoYoLAB scheduling, Nexus Anima, localization, Star Rail changes, and the separately signed Windows 11 widgets package.
+
+## Archive: Starward 0.19.3 fix mod
 
 - Includes the upstream game-update fixes and the Windows 11 Daily Note widget.
 - Preserves the fork's HoYoLAB scheduling, Nexus Anima support, playtime calendar, localization, Star Rail interface changes, and warp statistics.

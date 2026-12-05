@@ -54,9 +54,29 @@ internal static class CalendarTests
             var days = new Dictionary<DateOnly, long>();
             var start = DateTimeOffset.Parse("2026-09-01T03:30:00+03:00");
             var end = start.AddHours(1);
-            PlayTimeDailyAggregation.AddSession(days, start.ToUnixTimeMilliseconds(), end.ToUnixTimeMilliseconds(), Moscow, -4);
+            PlayTimeDailyAggregation.AddSession(days, start.ToUnixTimeMilliseconds(), end.ToUnixTimeMilliseconds(), Moscow, 4);
             Check.Equal(1_800_000L, days[new DateOnly(2026, 8, 31)]);
             Check.Equal(1_800_000L, days[new DateOnly(2026, 9, 1)]);
+            return Task.CompletedTask;
+        });
+        yield return ("Negative day start labels the evening as the next day", () =>
+        {
+            var days = new Dictionary<DateOnly, long>();
+            var start = DateTimeOffset.Parse("2026-09-01T19:30:00+03:00");
+            var end = start.AddHours(1);
+            PlayTimeDailyAggregation.AddSession(days, start.ToUnixTimeMilliseconds(), end.ToUnixTimeMilliseconds(), Moscow, -4);
+            Check.Equal(2, days.Count);
+            Check.Equal(1_800_000L, days[new DateOnly(2026, 9, 1)]);
+            Check.Equal(1_800_000L, days[new DateOnly(2026, 9, 2)]);
+            return Task.CompletedTask;
+        });
+        yield return ("Ending at the configured day start does not create an empty day", () =>
+        {
+            var days = new Dictionary<DateOnly, long>();
+            var end = DateTimeOffset.Parse("2026-09-01T04:00:00+03:00");
+            PlayTimeDailyAggregation.AddSession(days, end.AddHours(-1).ToUnixTimeMilliseconds(), end.ToUnixTimeMilliseconds(), Moscow, 4);
+            Check.Equal(1, days.Count);
+            Check.Equal(3_600_000L, days[new DateOnly(2026, 8, 31)]);
             return Task.CompletedTask;
         });
         yield return ("Repeated local hour does not move time before the configured boundary", () =>
@@ -64,7 +84,7 @@ internal static class CalendarTests
             var days = new Dictionary<DateOnly, long>();
             var start = DateTimeOffset.Parse("2026-11-01T00:30:00-04:00");
             var end = DateTimeOffset.Parse("2026-11-01T01:30:00-05:00");
-            PlayTimeDailyAggregation.AddSession(days, start.ToUnixTimeMilliseconds(), end.ToUnixTimeMilliseconds(), Eastern, -1);
+            PlayTimeDailyAggregation.AddSession(days, start.ToUnixTimeMilliseconds(), end.ToUnixTimeMilliseconds(), Eastern, 1);
             Check.Equal(1_800_000L, days[new DateOnly(2026, 10, 31)]);
             Check.Equal(5_400_000L, days[new DateOnly(2026, 11, 1)]);
             return Task.CompletedTask;
