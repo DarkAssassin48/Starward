@@ -158,24 +158,24 @@
                 <!--  出战统计  -->
                 <Grid Margin="0,-4,0,0"
                       Padding="8"
+                      ColumnSpacing="12"
                       Background="{ThemeResource CustomOverlayAcrylicBrush}"
                       CornerRadius="8"
                       Shadow="{ThemeResource ThemeShadow}"
                       Translation="0,0,16">
                     <Grid.RowDefinitions>
-                        <RowDefinition />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="1.6*" />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <!--  Total Star  -->
-                    <StackPanel Grid.RowSpan="2"
-                                HorizontalAlignment="Center"
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="8">
                         <Image Width="24"
@@ -199,32 +199,29 @@
                                Visibility="{x:Bind CurrentApocalypticShadow.ExtraStarNum, Converter={StaticResource Int32NotZeroToVisibilityConverter}}" />
                     </StackPanel>
                     <!--  最高难度  -->
-                    <TextBlock Name="TextBlock_Deepest"
-                               Grid.Column="1"
-                               HorizontalAlignment="Stretch"
+                    <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               MaxLines="2"
-                               TextTrimming="None"
+                               TextAlignment="Center"
                                TextWrapping="Wrap">
                         <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ApocalypticShadowPage_HighestDifficultyCleared, Mode=OneTime}" />
-                        <Run Text="" />
+                        <LineBreak />
                         <Run Text="{x:Bind CurrentApocalypticShadow.MaxFloor}" />
                     </TextBlock>
                     <!--  挑战次数  -->
-                    <TextBlock Name="TextBlock_Battles"
-                               Grid.Column="2"
-                               HorizontalAlignment="Left"
-                               VerticalAlignment="Center">
+                    <TextBlock Grid.Column="2"
+                               VerticalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap">
                         <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind lang:Lang.ForgottenHallPage_TimesChallenged, Mode=OneTime}" />
                         <Run Text="" />
                         <Run Text="{x:Bind CurrentApocalypticShadow.BattleNum}" />
                     </TextBlock>
                     <!--  BOSS  -->
-                    <MenuFlyoutSeparator Grid.Row="2"
+                    <MenuFlyoutSeparator Grid.Row="1"
                                          Grid.ColumnSpan="3"
                                          Margin="4" />
                     <Grid x:Name="BossPanelGrid"
-                          Grid.Row="3"
+                          Grid.Row="2"
                           Grid.ColumnSpan="3">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
@@ -273,19 +270,6 @@
                             </TextBlock>
 
                         </StackPanel>
-                        <Image Grid.Column="2"
-                               MaxHeight="44"
-                               Margin="40,-2,0,-2"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Bottom"
-                               RenderTransformOrigin="0.5,0.5"
-                               Source="{StaticResource StarwardModeBossBg}"
-                               Stretch="Fill"
-                               Visibility="{x:Bind CurrentApocalypticShadow.Meta.TierceBoss, Converter={StaticResource ObjectToVisibilityConverter}}">
-                            <Image.RenderTransform>
-                                <ScaleTransform ScaleX="-1" />
-                            </Image.RenderTransform>
-                        </Image>
                         <StackPanel x:Name="TierceBossRoot"
                                     Grid.Column="2"
                                     HorizontalAlignment="Center"
@@ -297,19 +281,15 @@
                                             VerticalAlignment="Center"
                                             CornerRadius="20"
                                             Source="{x:Bind CurrentApocalypticShadow.Meta.TierceBoss.Icon}" />
-                            <Grid MaxWidth="158" VerticalAlignment="Center">
-                                <Image HorizontalAlignment="Stretch"
-                                       VerticalAlignment="Stretch"
-                                       IsHitTestVisible="False"
-                                       RenderTransformOrigin="0.5,0.5"
-                                       Source="{StaticResource StarwardModeBossBg}"
-                                       Stretch="Fill">
-                                    <Image.RenderTransform>
-                                        <ScaleTransform ScaleX="-1" />
-                                    </Image.RenderTransform>
-                                </Image>
+                            <Border Padding="4,2" VerticalAlignment="Center">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="{StaticResource StarwardModeBossBg}" Stretch="Fill">
+                                        <ImageBrush.RelativeTransform>
+                                            <ScaleTransform CenterX="0.5" ScaleX="-1" />
+                                        </ImageBrush.RelativeTransform>
+                                    </ImageBrush>
+                                </Border.Background>
                                 <TextBlock MaxWidth="150"
-                                           Margin="4,2"
                                            VerticalAlignment="Center"
                                            FontSize="12"
                                            TextTrimming="None"
@@ -319,7 +299,7 @@
                                     <LineBreak />
                                     <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind CurrentApocalypticShadow.Meta.TierceBoss.Name}" />
                                 </TextBlock>
-                            </Grid>
+                            </Border>
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -368,7 +348,6 @@
                                         <StackPanel VerticalAlignment="Center" Spacing="2">
                                             <TextBlock FontSize="18"
                                                        FontWeight="Bold"
-                                                       MaxLines="2"
                                                        Text="{x:Bind local:StarRailRecordTextHelper.NormalizeStageName(Name), Mode=OneTime}"
                                                        TextTrimming="None"
                                                        TextWrapping="Wrap" />

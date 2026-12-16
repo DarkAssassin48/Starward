@@ -148,17 +148,6 @@ public sealed partial class ApocalypticShadowPage : PageBase
 
 
 
-    private void TextBlock_Deepest_IsTextTrimmedChanged(TextBlock sender, IsTextTrimmedChangedEventArgs args)
-    {
-        TextBlock_Deepest.SetValue(Grid.ColumnSpanProperty, 2);
-        TextBlock_Battles.SetValue(Grid.RowProperty, 1);
-        TextBlock_Battles.SetValue(Grid.ColumnProperty, 1);
-        TextBlock_Battles.SetValue(Grid.ColumnSpanProperty, 2);
-    }
-
-
-
-
     public static bool FloorHasExtraStar(int starNum) => starNum > 3;
 
 
