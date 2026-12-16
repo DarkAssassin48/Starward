@@ -1,9 +1,15 @@
 # Starward fix mod — maintenance snapshot
 
+## Starward 0.19.6
+
+Основа форка — версия 0.19.6 (`7970990a251f7dfffe3920204dda12beaa3dbf5e`).
+При переносе правок сравнивайте этот тег с веткой `agent/starward-testing`.
+Для выпуска из `main` номер сборки задают поля `version` и `fork_revision` в разделе `current_baseline` файла `manifest.json`.
+Теги вида `v0.19.6-fix-mod` не запускают публикацию предварительных версий оригинала.
+
 ## Starward 0.19.5 port
 
-The current baseline is Starward 0.19.5 (`27691faa9984eab36242a047b88b9a1eb8057c39`).
-Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+The previous baseline was Starward 0.19.5 (`27691faa9984eab36242a047b88b9a1eb8057c39`).
 
 - Preserve the upstream maintenance response handling alongside the fork's Genshin cutscene manifest timeout and retry.
 - Resolve game executables by game ID, retaining the HoYoPlay configuration fallback for test servers and the standalone Nexus Anima channel.

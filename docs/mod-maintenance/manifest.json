@@ -1,10 +1,11 @@
 {
   "schema_version": 3,
   "mod_name": "Starward fix mod",
-  "release_name": "Starward 0.18.2 fix mod",
+  "release_name": "Starward 0.19.6 — сборка DarkAssassin48",
   "current_baseline": {
-    "version": "0.19.5",
-    "commit": "27691faa9984eab36242a047b88b9a1eb8057c39",
+    "version": "0.19.6",
+    "fork_revision": 1,
+    "commit": "7970990a251f7dfffe3920204dda12beaa3dbf5e",
     "pull_request": 14,
     "passport": "upstream"
   },
