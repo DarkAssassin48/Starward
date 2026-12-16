@@ -1,7 +1,8 @@
 using Starward.RegressionTests;
 
 int failed = 0;
-var tests = CalendarTests.Cases().Concat(ScheduleTests.Cases()).Concat(HoYoPlayTests.Cases()).Concat(LegacyGachaTests.Cases()).ToArray();
+var tests = CalendarTests.Cases().Concat(ScheduleTests.Cases()).Concat(HoYoPlayTests.Cases())
+    .Concat(LegacyGachaTests.Cases()).Concat(ForkUpdateTests.Cases()).ToArray();
 foreach (var (name, run) in tests)
 {
     try

@@ -125,9 +125,13 @@ public sealed partial class UpdateWindow : WindowBase
             IsUpdateNowEnabled = false;
             ErrorMessage = Lang.UpdatePage_YouNeedToManuallyDownloadTheNewVersionPackage;
         }
-        if (UpdateService.UpdateFinished)
+        if (NewVersion != null && UpdateService.UpdateFinished)
         {
             Finish(skipRestart: true);
+        }
+        else if (NewVersion != null && _updateService.State is UpdateState.Pending or UpdateState.Downloading)
+        {
+            _timer.Start();
         }
         _ = LoadUpdateContentAsync();
     }
@@ -139,7 +143,8 @@ public sealed partial class UpdateWindow : WindowBase
         _timer.Stop();
         _timer.Tick -= _timer_Tick;
         _updateCts?.Cancel();
-        _updateService.StopUpdate();
+        if (_ownsUpdate)
+            _updateService.StopUpdate();
         WeakReferenceMessenger.Default.UnregisterAll(this);
         this.Closed -= UpdateWindow_Closed;
     }
@@ -150,7 +155,9 @@ public sealed partial class UpdateWindow : WindowBase
     public ReleaseInfoDetail? NewVersion { get; set => SetProperty(ref field, value); }
 
 
-#if DEBUG
+#if STARWARD_FORK_WIDGETS
+    public string ChannelText => Lang.UpdatePage_StableChannel;
+#elif DEBUG
     public string ChannelText => Lang.UpdatePage_DevChannel;
 #else
     public string ChannelText => AppConfig.EnablePreviewRelease ? Lang.UpdatePage_PreviewChannel : Lang.UpdatePage_StableChannel;
@@ -166,7 +173,7 @@ public sealed partial class UpdateWindow : WindowBase
             {
                 var url = fe.Tag switch
                 {
-                    "release" => $"https://github.com/Scighost/Starward/releases/tag/{NewVersion.Version}",
+                    "release" => ReleasePage,
                     "package" => NewVersion.PackageUrl,
                     _ => null,
                 };
@@ -233,6 +240,7 @@ public sealed partial class UpdateWindow : WindowBase
 
 
     private CancellationTokenSource _updateCts;
+    private bool _ownsUpdate;
 
 
     [RelayCommand]
@@ -278,6 +286,7 @@ public sealed partial class UpdateWindow : WindowBase
                 }
                 if (AppConfig.IsPortable)
                 {
+                    _ownsUpdate = _updateService.State is not (UpdateState.Pending or UpdateState.Downloading);
                     _timer.Start();
                     await _updateService.StartUpdateAsync(NewVersion);
                 }
@@ -393,7 +402,7 @@ public sealed partial class UpdateWindow : WindowBase
             if (_updateService.State is UpdateState.Finish)
             {
                 _timer.Stop();
-                Finish();
+                    Finish(skipRestart: !_ownsUpdate);
             }
             else if (_updateService.State is UpdateState.Stop or UpdateState.Error or UpdateState.NotSupport)
             {
@@ -496,6 +505,13 @@ public sealed partial class UpdateWindow : WindowBase
 
 
 
+    private string ReleasePage =>
+#if STARWARD_FORK_WIDGETS
+        (NewVersion as ForkRelease)?.Page ?? ForkRelease.Releases;
+#else
+        $"https://github.com/Scighost/Starward/releases/tag/{NewVersion?.Version ?? AppConfig.AppVersion}";
+#endif
+
     private async Task LoadUpdateContentAsync()
     {
         try
@@ -530,8 +546,7 @@ public sealed partial class UpdateWindow : WindowBase
         catch (Exception ex) when (ex is HttpRequestException or SocketException or IOException)
         {
             _logger.LogError(ex, "Load recent update content");
-            string tag = NewVersion?.Version ?? AppConfig.AppVersion;
-            webview.Source = new Uri($"https://github.com/Scighost/Starward/releases/tag/{tag}");
+            webview.Source = new Uri(ReleasePage);
             webview.Visibility = Visibility.Visible;
             StackPanel_Loading.Visibility = Visibility.Collapsed;
             StackPanel_Error.Visibility = Visibility.Collapsed;
@@ -550,6 +565,12 @@ public sealed partial class UpdateWindow : WindowBase
 
     private async Task<string> GetReleaseContentMarkdownAsync()
     {
+#if STARWARD_FORK_WIDGETS
+        if (NewVersion is ForkRelease fork)
+            return fork.Notes;
+        string root = Path.GetDirectoryName(AppConfig.StarwardPortableLauncherExecutePath)!;
+        return await File.ReadAllTextAsync(Path.Combine(root, "RELEASE_NOTES.md"));
+#else
         bool showPrerelease = false;
         NuGetVersion? startVersion, endVersion;
         if (NewVersion is null)
@@ -635,6 +656,7 @@ public sealed partial class UpdateWindow : WindowBase
             }
         }
         return markdown.ToString();
+#endif
     }
 
 

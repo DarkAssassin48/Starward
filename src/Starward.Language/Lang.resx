@@ -709,6 +709,9 @@ closing the program during decompression will cause game file corruption.</value
   <data name="SettingPage_CurrentVersion" xml:space="preserve">
     <value>Current Version:</value>
   </data>
+  <data name="SettingPage_AutoUpdateFork" xml:space="preserve">
+    <value>Automatically update the launcher from fork releases</value>
+  </data>
   <data name="SettingPage_JoinPreviewReleaseChannel" xml:space="preserve">
     <value>Join Preview Release Channel</value>
   </data>

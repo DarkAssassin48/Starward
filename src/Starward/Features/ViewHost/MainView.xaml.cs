@@ -68,6 +68,13 @@ public sealed partial class MainView : UserControl
     private void InitializeMainView()
     {
         this.Loaded += MainView_Loaded;
+#if STARWARD_FORK_WIDGETS && !DEBUG && !DONOT_CHECK_UPDATE
+        var updates = DispatcherQueue.CreateTimer();
+        updates.Interval = TimeSpan.FromHours(2);
+        updates.Tick += (_, _) => _ = CheckUpdateOrShowRecentUpdateContentAsync();
+        Loaded += (_, _) => updates.Start();
+        Unloaded += (_, _) => updates.Stop();
+#endif
         WeakReferenceMessenger.Default.Register<MainViewNavigateMessage>(this, OnMainViewNavigateMessageReceived);
         WeakReferenceMessenger.Default.Register<BH3GlobalGameServerChangedMessage>(this, OnBH3GlobalGameServerChanged);
         WeakReferenceMessenger.Default.Register<MainWindowStateChangedMessage>(this, (_, _) => _ = CheckUpdateOrShowRecentUpdateContentAsync());
@@ -399,15 +406,29 @@ public sealed partial class MainView : UserControl
                     {
                         AppConfig.LastAppVersion = AppConfig.AppVersion;
                     }
+#if !STARWARD_FORK_WIDGETS
                     _lastCheckUpdateTime = DateTimeOffset.Now - TimeSpan.FromMinutes(55);
                     return;
+#endif
                 }
             }
             DateTimeOffset now = DateTimeOffset.Now;
             if (now - _lastCheckUpdateTime > TimeSpan.FromHours(1))
             {
-                var release = await AppConfig.GetService<UpdateService>().CheckUpdateAsync(false);
                 _lastCheckUpdateTime = now;
+                var updater = AppConfig.GetService<UpdateService>();
+#if STARWARD_FORK_WIDGETS
+                if (!AppConfig.AutoUpdateFork || UpdateService.UpdateFinished)
+                    return;
+#endif
+                var release = await updater.CheckUpdateAsync(false);
+#if STARWARD_FORK_WIDGETS
+                if (release is { DisableAutoUpdate: false } && AppConfig.AutoUpdateFork)
+                {
+                    await updater.StartUpdateAsync(release);
+                    return;
+                }
+#endif
                 if (release != null && now - _lastShowUpdateTime > TimeSpan.FromHours(6) && now.Date != _lastShowUpdateTime.Date)
                 {
                     new UpdateWindow { NewVersion = release }.Activate();

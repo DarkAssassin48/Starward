@@ -7079,6 +7079,8 @@ namespace Starward.Language {
             }
         }
         
+        public static string SettingPage_AutoUpdateFork => ResourceManager.GetString("SettingPage_AutoUpdateFork", resourceCulture);
+
         /// <summary>
         ///   查找类似 Check for Update 的本地化字符串。
         /// </summary>

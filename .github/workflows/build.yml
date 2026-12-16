@@ -58,11 +58,13 @@ jobs:
         msbuild src/Starward.Launcher "-property:Configuration=$env:Configuration;Platform=$env:Platform;OutDir=$(Resolve-Path "build/Starward/")"
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $version = "0.0.1-build.$sha"
+        $disableUpdate = "true"
         if ($env:GITHUB_REF -eq 'refs/heads/main' -and $env:Configuration -eq 'Release') {
+          $disableUpdate = "false"
           $baseline = (Get-Content docs/mod-maintenance/manifest.json -Raw | ConvertFrom-Json).current_baseline
           $version = "$($baseline.version)-fork.$($baseline.fork_revision)"
         }
-        dotnet publish src/Starward -c $env:Configuration -r "win-$env:Platform" -o "build/Starward/app-build.$sha" -p:Platform=$env:Platform -p:Version="$version" -p:StarwardDisableUpdateCheck=true -p:StarwardForkWidgetPackage=true
+        dotnet publish src/Starward -c $env:Configuration -r "win-$env:Platform" -o "build/Starward/app-build.$sha" -p:Platform=$env:Platform -p:Version="$version" -p:StarwardDisableUpdateCheck=$disableUpdate -p:StarwardForkWidgetPackage=true
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Set-Content "build/Starward/version.ini" -Value "version=build.$sha"
 

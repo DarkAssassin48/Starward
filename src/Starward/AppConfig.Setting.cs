@@ -25,6 +25,12 @@ public static partial class AppConfig
         set => SetValue(value);
     }
 
+    public static bool AutoUpdateFork
+    {
+        get => GetValue(true);
+        set => SetValue(value);
+    }
+
     public static bool EnablePreviewRelease
     {
         get => GetValue<bool>();

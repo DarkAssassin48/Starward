@@ -141,7 +141,11 @@ public static partial class AppConfig
         sc.AddSingleton<SelfQueryService>();
 
         sc.AddHttpClient<ReleaseClient>().ConfigStarwardHttpClient();
+#if STARWARD_FORK_WIDGETS
+        sc.AddSingleton<UpdateService>();
+#else
         sc.AddTransient<UpdateService>();
+#endif
 
         sc.AddSingleton<GameInstallService>();
         sc.AddSingleton<GameResourceService>();

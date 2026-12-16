@@ -709,6 +709,9 @@
   <data name="SettingPage_CurrentVersion" xml:space="preserve">
     <value>Текущая версия:</value>
   </data>
+  <data name="SettingPage_AutoUpdateFork" xml:space="preserve">
+    <value>Автоматически обновлять лаунчер из релизов форка</value>
+  </data>
   <data name="SettingPage_JoinPreviewReleaseChannel" xml:space="preserve">
     <value>Устанавливать предрелизы</value>
   </data>

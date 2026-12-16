@@ -94,6 +94,8 @@ if ($PSCmdlet.ShouldProcess($appDirectory, 'Register the Starward Fork widget pr
         Add-AppxPackage -Path $msix -ExternalLocation $appDirectory
         $provider = Get-AppxPackage -Name $packageName | Where-Object { $_.Publisher -ceq $publisher }
         if (!$provider) { throw 'Windows did not report the registered fork provider.' }
+        # The portable launcher must keep Windows' registered external location.
+        New-Item -Path (Join-Path $appDirectory '.fork-widget-provider') -ItemType File -Force -ErrorAction Continue | Out-Null
         $provider | Select-Object Name, Version, Status
     } catch {
         if ($newTrustedPath) {
