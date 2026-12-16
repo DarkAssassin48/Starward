@@ -1,4 +1,10 @@
-# Starward 0.19.4 fix mod
+# Starward 0.19.5 fix mod
+
+- Includes upstream fixes for repeated Genshin Impact cutscene downloads during maintenance and launching test clients with different executable names.
+- Updates bindings while preserving the fork's adaptive Star Rail record and wish statistics layouts and localized duration units.
+- Windows archives include the portable fork widget installer `Install-StarwardForkWidgets.bat`. Use `--check` to validate the package without installing it.
+
+## Archive: Starward 0.19.4 fix mod
 
 - Includes upstream Petit Planet announcements and Planet Card, the fullscreen cursor option, the HoYoverse Pass authorized launch fix, and HDD installation concurrency limits.
 - Applies the upstream day-start correction to the fork's precise local-time aggregation and year picker.

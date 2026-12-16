@@ -1,9 +1,17 @@
 # Starward fix mod — maintenance snapshot
 
+## Starward 0.19.5 port
+
+The current baseline is Starward 0.19.5 (`27691faa9984eab36242a047b88b9a1eb8057c39`).
+Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+
+- Preserve the upstream maintenance response handling alongside the fork's Genshin cutscene manifest timeout and retry.
+- Resolve game executables by game ID, retaining the HoYoPlay configuration fallback for test servers and the standalone Nexus Anima channel.
+- Keep upstream's explicit one-time bindings on the fork's adaptive Star Rail and gacha layouts, and ship the portable [widget installer](windows-11-widgets.md) with test builds.
+
 ## Starward 0.19.4 port
 
-The current baseline is Starward 0.19.4 (`eb044b1bbe80d9930ad7804e3dd88f1692ccf847`).
-Use the diff from this tag to `agent/starward-testing` as the current mod definition.
+The previous baseline was Starward 0.19.4 (`eb044b1bbe80d9930ad7804e3dd88f1692ccf847`).
 
 - Preserve upstream's Petit Planet support, HDD installation limits and authorized HoYoverse Pass launch fix alongside the fork's separate Nexus Anima channel and HoYoLAB scheduling.
 - Apply the day-start correction to the fork's local calendar aggregation and retain the separate Windows 11 widget identity.
