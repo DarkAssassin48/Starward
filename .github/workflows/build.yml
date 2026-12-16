@@ -69,6 +69,7 @@ jobs:
         dotnet run --file publish.cs --arch x64 -p:Platform=AnyCPU -- widget-package --version "$baseline.${{ github.run_number }}" --app-dir "build/Starward/app-build.$sha"
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Copy-Item scripts/Register-StarwardForkWidgets.ps1 build/Starward/
+        Copy-Item scripts/Install-StarwardForkWidgets.bat build/Starward/
         Copy-Item docs/mod-maintenance/windows-11-widgets.md build/Starward/
 
     - name: Upload Artifact
