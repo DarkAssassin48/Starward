@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using NuGet.Versioning;
 using Starward.Features.Update;
-using Starward.Frameworks;
 using System;
 using System.Threading.Tasks;
 
@@ -24,10 +23,26 @@ public sealed partial class AboutSetting : PageBase
 
 
 
+#if STARWARD_FORK_WIDGETS
+    public string UpdateOption => Lang.SettingPage_AutoUpdateFork;
+    public Uri ReleaseHistory => new(ForkRelease.Releases);
+    public bool UpdateOptionEnabled
+    {
+        get; set
+        {
+            if (SetProperty(ref field, value))
+            {
+                AppConfig.AutoUpdateFork = value;
+            }
+        }
+    } = AppConfig.AutoUpdateFork;
+#else
+    public string UpdateOption => Lang.SettingPage_JoinPreviewReleaseChannel;
+    public Uri ReleaseHistory => new("https://github.com/Scighost/Starward/releases");
     /// <summary>
     /// 预览版
     /// </summary>
-    public bool EnablePreviewRelease
+    public bool UpdateOptionEnabled
     {
         get; set
         {
@@ -37,6 +52,7 @@ public sealed partial class AboutSetting : PageBase
             }
         }
     } = AppConfig.EnablePreviewRelease;
+#endif
 
 
     /// <summary>

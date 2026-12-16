@@ -1,11 +1,10 @@
-using CommunityToolkit.Mvvm.Messaging;
+﻿using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.Web.WebView2.Core;
 using Starward.Core;
-using Starward.Frameworks;
 using Starward.Helpers;
 using System;
 using System.Globalization;
@@ -19,7 +18,7 @@ using Windows.System;
 
 namespace Starward.Features.GameLauncher;
 
-public sealed partial class GameNoticeWindow : WindowEx
+public sealed partial class GameNoticeWindow : WindowBase
 {
 
 
@@ -210,6 +209,9 @@ public sealed partial class GameNoticeWindow : WindowEx
                                         rule.style.setProperty("src", src);
                                     } else if (rule.style.fontFamily.includes("rpg")) {
                                         let src = rule.style.getPropertyValue("src").replace("http://127.0.0.1:1221/font", "https://sdk.mihoyo.com/hkrpg/fonts");
+                                        rule.style.setProperty("src", src);
+                                    } else if (rule.style.fontFamily.includes("hyg")) {
+                                        let src = rule.style.getPropertyValue("src").replace("http://127.0.0.1:1221/font", "https://sdk.mihoyo.com/hyg/fonts");
                                         rule.style.setProperty("src", src);
                                     }
                                 }

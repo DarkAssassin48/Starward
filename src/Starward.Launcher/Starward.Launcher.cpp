@@ -79,7 +79,15 @@ int wmain(int argc, wchar_t* argv[])
 				std::wstring folder_name = folder.path().filename().wstring();
 				if (folder.is_directory() && folder_name.starts_with(L"app-") && folder_name != base_name)
 				{
-					std::filesystem::remove_all(folder);
+					// Keep the registered widget provider and any unrelated or incoming app directories.
+					if (std::filesystem::exists(run_exe.parent_path() / L"Starward.Fork.Widgets.msix") &&
+						(!std::filesystem::exists(folder.path() / L".fork-retired") ||
+						 std::filesystem::exists(folder.path() / L".fork-widget-provider")))
+					{
+						continue;
+					}
+					std::error_code ec;
+					std::filesystem::remove_all(folder, ec);
 				}
 			}
 		}

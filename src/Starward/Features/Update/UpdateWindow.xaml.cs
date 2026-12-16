@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
@@ -7,9 +7,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.Web.WebView2.Core;
 using NuGet.Versioning;
-using Starward.Features.RPC;
 using Starward.Features.Setting;
-using Starward.Frameworks;
 using Starward.Setup.Core;
 using Starward.Setup.Core.Github;
 using System;
@@ -30,7 +28,7 @@ using Windows.System;
 namespace Starward.Features.Update;
 
 [INotifyPropertyChanged]
-public sealed partial class UpdateWindow : WindowEx
+public sealed partial class UpdateWindow : WindowBase
 {
 
 
@@ -127,9 +125,13 @@ public sealed partial class UpdateWindow : WindowEx
             IsUpdateNowEnabled = false;
             ErrorMessage = Lang.UpdatePage_YouNeedToManuallyDownloadTheNewVersionPackage;
         }
-        if (UpdateService.UpdateFinished)
+        if (NewVersion != null && UpdateService.UpdateFinished)
         {
             Finish(skipRestart: true);
+        }
+        else if (NewVersion != null && _updateService.State is UpdateState.Pending or UpdateState.Downloading)
+        {
+            _timer.Start();
         }
         _ = LoadUpdateContentAsync();
     }
@@ -140,7 +142,9 @@ public sealed partial class UpdateWindow : WindowEx
     {
         _timer.Stop();
         _timer.Tick -= _timer_Tick;
-        _updateService.StopUpdate();
+        _updateCts?.Cancel();
+        if (_ownsUpdate)
+            _updateService.StopUpdate();
         WeakReferenceMessenger.Default.UnregisterAll(this);
         this.Closed -= UpdateWindow_Closed;
     }
@@ -151,7 +155,9 @@ public sealed partial class UpdateWindow : WindowEx
     public ReleaseInfoDetail? NewVersion { get; set => SetProperty(ref field, value); }
 
 
-#if DEBUG
+#if STARWARD_FORK_WIDGETS
+    public string ChannelText => Lang.UpdatePage_StableChannel;
+#elif DEBUG
     public string ChannelText => Lang.UpdatePage_DevChannel;
 #else
     public string ChannelText => AppConfig.EnablePreviewRelease ? Lang.UpdatePage_PreviewChannel : Lang.UpdatePage_StableChannel;
@@ -167,7 +173,7 @@ public sealed partial class UpdateWindow : WindowEx
             {
                 var url = fe.Tag switch
                 {
-                    "release" => $"https://github.com/Scighost/Starward/releases/tag/{NewVersion.Version}",
+                    "release" => ReleasePage,
                     "package" => NewVersion.PackageUrl,
                     _ => null,
                 };
@@ -234,6 +240,7 @@ public sealed partial class UpdateWindow : WindowEx
 
 
     private CancellationTokenSource _updateCts;
+    private bool _ownsUpdate;
 
 
     [RelayCommand]
@@ -256,6 +263,7 @@ public sealed partial class UpdateWindow : WindowEx
                     CancellationToken cancellationToken = _updateCts.Token;
                     IsProgressTextVisible = true;
                     IsProgressBarVisible = true;
+                    ProgressBar_Update.IsIndeterminate = true;
 
                     var task = _setupService.UpdateAsync(NewVersion, cancellationToken);
 
@@ -264,18 +272,21 @@ public sealed partial class UpdateWindow : WindowEx
                     {
                         if (_setupService.SetupTotalBytes > 0)
                         {
+                            ProgressBar_Update.IsIndeterminate = false;
                             TextBlock_Bytes.Text = $"{_setupService.SetupDownloadBytes / MB:F2}/{_setupService.SetupTotalBytes / MB:F2} MB";
                             ProgressBar_Update.Value = _setupService.SetupDownloadBytes * 100.0 / _setupService.SetupTotalBytes;
                         }
                         await Task.Delay(100);
                     }
                     await task;
+                    ProgressBar_Update.IsIndeterminate = false;
                     Button_Restart.IsEnabled = true;
                     IsProgressTextVisible = false;
                     IsProgressBarVisible = false;
                 }
                 if (AppConfig.IsPortable)
                 {
+                    _ownsUpdate = _updateService.State is not (UpdateState.Pending or UpdateState.Downloading);
                     _timer.Start();
                     await _updateService.StartUpdateAsync(NewVersion);
                 }
@@ -283,20 +294,30 @@ public sealed partial class UpdateWindow : WindowEx
         }
         catch (OperationCanceledException)
         {
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
             ErrorMessage = Lang.GachaLogPage_OperationCanceled;
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Update now");
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            ErrorMessage = ex.Message;
+            IsUpdateNowEnabled = true;
+            IsUpdateRemindLatterEnabled = true;
+            IsProgressTextVisible = false;
+            IsProgressBarVisible = false;
+            ProgressBar_Update.IsIndeterminate = false;
         }
     }
 
@@ -381,7 +402,7 @@ public sealed partial class UpdateWindow : WindowEx
             if (_updateService.State is UpdateState.Finish)
             {
                 _timer.Stop();
-                Finish();
+                    Finish(skipRestart: !_ownsUpdate);
             }
             else if (_updateService.State is UpdateState.Stop or UpdateState.Error or UpdateState.NotSupport)
             {
@@ -401,7 +422,6 @@ public sealed partial class UpdateWindow : WindowEx
         AppConfig.IgnoreVersion = null;
         Button_UpdateNow.Visibility = Visibility.Collapsed;
         Button_Restart.Visibility = Visibility.Visible;
-        AppConfig.GetService<RpcService>().KeepRunningOnExited(false, noLongerChange: true);
         if (AutoRestartWhenUpdateFinished && !skipRestart)
         {
             Restart();
@@ -485,6 +505,13 @@ public sealed partial class UpdateWindow : WindowEx
 
 
 
+    private string ReleasePage =>
+#if STARWARD_FORK_WIDGETS
+        (NewVersion as ForkRelease)?.Page ?? ForkRelease.Releases;
+#else
+        $"https://github.com/Scighost/Starward/releases/tag/{NewVersion?.Version ?? AppConfig.AppVersion}";
+#endif
+
     private async Task LoadUpdateContentAsync()
     {
         try
@@ -519,8 +546,7 @@ public sealed partial class UpdateWindow : WindowEx
         catch (Exception ex) when (ex is HttpRequestException or SocketException or IOException)
         {
             _logger.LogError(ex, "Load recent update content");
-            string tag = NewVersion?.Version ?? AppConfig.AppVersion;
-            webview.Source = new Uri($"https://github.com/Scighost/Starward/releases/tag/{tag}");
+            webview.Source = new Uri(ReleasePage);
             webview.Visibility = Visibility.Visible;
             StackPanel_Loading.Visibility = Visibility.Collapsed;
             StackPanel_Error.Visibility = Visibility.Collapsed;
@@ -539,6 +565,12 @@ public sealed partial class UpdateWindow : WindowEx
 
     private async Task<string> GetReleaseContentMarkdownAsync()
     {
+#if STARWARD_FORK_WIDGETS
+        if (NewVersion is ForkRelease fork)
+            return fork.Notes;
+        string root = Path.GetDirectoryName(AppConfig.StarwardPortableLauncherExecutePath)!;
+        return await File.ReadAllTextAsync(Path.Combine(root, "RELEASE_NOTES.md"));
+#else
         bool showPrerelease = false;
         NuGetVersion? startVersion, endVersion;
         if (NewVersion is null)
@@ -624,6 +656,7 @@ public sealed partial class UpdateWindow : WindowEx
             }
         }
         return markdown.ToString();
+#endif
     }
 
 
@@ -642,7 +675,7 @@ public sealed partial class UpdateWindow : WindowEx
     private async Task<string> RenderMarkdownAsync(string markdown)
     {
         string html = await _releaseClient.RenderGithubMarkdownAsync(markdown);
-        var cssFile = Path.Combine(AppContext.BaseDirectory, @"Assets\CSS\github-markdown.css");
+        var cssFile = Path.Combine(AppContext.BaseDirectory, @"Assets\Web\github-markdown.css");
         string? css = null;
         if (File.Exists(cssFile))
         {
@@ -651,7 +684,7 @@ public sealed partial class UpdateWindow : WindowEx
         }
         else
         {
-            css = """<link href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css" type="text/css" rel="stylesheet" />""";
+            css = """<link href="https://starward-static.scighost.com/resource/web/github-markdown.css" type="text/css" rel="stylesheet" />""";
         }
         return $$"""
             <!DOCTYPE html>

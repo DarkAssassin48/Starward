@@ -1,14 +1,13 @@
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using NuGet.Versioning;
 using Polly;
 using Polly.Retry;
-using Snap.HPatch;
-using Starward.RPC.GameInstall;
 using Starward.Setup.Core;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -78,11 +77,7 @@ internal class UpdateService
     {
         _ = NuGetVersion.TryParse(AppConfig.AppVersion, out var currentVersion);
         _ = NuGetVersion.TryParse(AppConfig.IgnoreVersion, out var ignoreVersion);
-#if DEBUG
-        var release = await _releaseClient.GetLatestReleaseInfoDetailAsync(AppConfig.EnablePreviewRelease, AppConfig.AppVersion, RuntimeInformation.ProcessArchitecture, InstallType.Portable);
-#else
-        var release = await _releaseClient.GetLatestReleaseInfoDetailAsync(AppConfig.EnablePreviewRelease, AppConfig.AppVersion, RuntimeInformation.ProcessArchitecture, AppConfig.InstallType);
-#endif
+        var release = await GetLatestVersionAsync();
         _logger.LogInformation("Current version: {currentVersion}, latest version: {latestVersion}, ignore version: {ignoreVersion}.", AppConfig.AppVersion, release?.Version, ignoreVersion);
         _ = NuGetVersion.TryParse(release?.Version, out var newVersion);
         if (newVersion! > currentVersion!)
@@ -99,7 +94,14 @@ internal class UpdateService
 
     public async Task<ReleaseInfoDetail> GetLatestVersionAsync(CancellationToken cancellation = default)
     {
-#if DEBUG
+#if STARWARD_FORK_WIDGETS
+        var release = await ForkRelease.LatestAsync(_httpClient, RuntimeInformation.ProcessArchitecture, cancellation);
+        release.DisableAutoUpdate = !AppConfig.IsPortable;
+#if DEBUG || DONOT_CHECK_UPDATE
+        release.DisableAutoUpdate = true;
+#endif
+        return release;
+#elif DEBUG
         return await _releaseClient.GetLatestReleaseInfoDetailAsync(AppConfig.EnablePreviewRelease, AppConfig.AppVersion, RuntimeInformation.ProcessArchitecture, InstallType.Portable);
 #else
         return await _releaseClient.GetLatestReleaseInfoDetailAsync(AppConfig.EnablePreviewRelease, AppConfig.AppVersion, RuntimeInformation.ProcessArchitecture, AppConfig.InstallType);
@@ -129,7 +131,19 @@ internal class UpdateService
                 State = UpdateState.NotSupport;
                 return;
             }
+#if STARWARD_FORK_WIDGETS
+            if (release is not ForkRelease fork || release.DisableAutoUpdate ||
+                NuGetVersion.Parse(release.Version) <= NuGetVersion.Parse(AppConfig.AppVersion))
+                throw new InvalidOperationException(Lang.UpdateService_CannotUpdateAutomatically);
+            Progress_TotalBytes = fork.PackageSize;
+            State = UpdateState.Downloading;
+            var token = _cancellationTokenSource.Token;
+            await Task.Run(() => fork.InstallAsync(_httpClient, AppContext.BaseDirectory,
+                bytes => Interlocked.Exchange(ref _progress_DownloadBytes, bytes), token), token);
+            State = UpdateState.Finish;
+#else
             await StartInternalAsync(release, _cancellationTokenSource.Token);
+#endif
             if (State is UpdateState.Finish)
             {
                 UpdateFinished = true;
@@ -139,6 +153,10 @@ internal class UpdateService
                 _logger.LogWarning("Update stopped with unexpected state: {state}", State);
                 State = UpdateState.Stop;
             }
+        }
+        catch (OperationCanceledException) when (_cancellationTokenSource?.IsCancellationRequested == true)
+        {
+            State = UpdateState.Stop;
         }
         catch (Exception ex)
         {
@@ -436,7 +454,7 @@ internal class UpdateService
             {
                 using var zstdFs = File.OpenRead(downloadPath);
                 using var fs = File.Open(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
-                using var decompressionStream = new ZstdSharp.DecompressionStream(zstdFs);
+                using var decompressionStream = new ZstandardStream(zstdFs, CompressionMode.Decompress);
                 await decompressionStream.CopyToAsync(fs, cancellationToken);
             }
         }
@@ -454,7 +472,7 @@ internal class UpdateService
                     using var oldFs = File.Open(oldPath2, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
                     using var newFs = File.Open(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
                     using var patchFs = new FileSliceStream(patchPath, releaseFile.Patch.Offset, releaseFile.Patch.Length == 0 ? releaseFile.Patch.PatchSize : releaseFile.Patch.Length);
-                    HPatch.PatchZstandard(oldFs, patchFs, newFs);
+                    await HPatch.HPatch.TryPatchAsync(oldFs, patchFs, newFs, cancellationToken);
                 }
             }
         }
@@ -472,7 +490,7 @@ internal class UpdateService
             string url = _releaseManifest.UrlPrefix + releaseFile.Id + _releaseManifest.UrlSuffix;
             using var hs = await _httpClient.GetStreamAsync(url, cancellationToken);
             fs.SetLength(0);
-            using var zstdStream = new ZstdSharp.DecompressionStream(hs);
+            using var zstdStream = new ZstandardStream(hs, CompressionMode.Decompress);
             await zstdStream.CopyToAsync(fs, cancellationToken);
             fs.Position = 0;
         }

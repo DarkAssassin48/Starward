@@ -3,7 +3,7 @@ name: Publish Preview 2
 
 on:
   push:
-    tags: ["*"]
+    tags: ["*", "!v*-fix-mod"]
 
 permissions:
   pull-requests: write

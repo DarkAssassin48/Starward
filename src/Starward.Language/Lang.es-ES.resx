@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -59,46 +59,46 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
           <xsd:element name="metadata">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
               </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="assembly">
             <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
-              <xsd:attribute ref="xml:space"/>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="resheader">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required"/>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
             </xsd:complexType>
           </xsd:element>
         </xsd:choice>
@@ -160,7 +160,7 @@
     <value>Promedio</value>
   </data>
   <data name="GachaStatsCard_Stats" xml:space="preserve">
-    <value>Stats</value>
+    <value>Estadísticas</value>
   </data>
   <data name="SelectDirectoryPage_NiceToMeetYou" xml:space="preserve">
     <value>Encantado de conocerte ~</value>
@@ -320,7 +320,7 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Sincronizar desde Miyoushe (Experimental)</value>
   </data>
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
-    <value>Sync All from Miyoushe (Experimental)</value>
+    <value>Sincronizar todo desde Miyoushe (Experimental)</value>
   </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>Ingresar URL</value>
@@ -495,7 +495,7 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Sincronización vertical</value>
   </data>
   <data name="GameSettingPage_AntiAliasing" xml:space="preserve">
-    <value>Anti-Aliasing</value>
+    <value>Suavizado de bordes</value>
   </data>
   <data name="GameSettingPage_ShadowQuality" xml:space="preserve">
     <value>Calidad de las sombras</value>
@@ -1788,6 +1788,12 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   <data name="StartGameButton_Verify" xml:space="preserve">
     <value>Verificar</value>
   </data>
+  <data name="StartGameButton_Cleaning" xml:space="preserve">
+    <value>Limpiando</value>
+  </data>
+  <data name="StartGameButton_StepProgress" xml:space="preserve">
+    <value>Paso {0}/{1}</value>
+  </data>
   <data name="SettingPage_RPCServiceIsNotRunning" xml:space="preserve">
     <value>El servicio RPC no se está ejecutando</value>
   </data>
@@ -1889,9 +1895,8 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
   </data>
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>Esta herramienta se utiliza para actualizar las imágenes de objetos en los registros de gacha de Zenless Zone Zero.
-Haga clic en "Miyoushe" o "HoYoLAB" en la esquina superior izquierda, inicie sesión y espere a que se recuperen los datos. Si inicia sesión a través de HoYoLAB, también debe hacer clic en "Obtener datos de todos los idiomas".
-Después de recuperar los datos, puede guardarlos en la base de datos en cualquier idioma o exportarlos a una carpeta.
-Puede enviar los datos exportados al siguiente repositorio:</value>
+Haga clic en "Miyoushe" o "HoYoLAB" en la esquina superior izquierda, inicie sesión y espere a que se recuperen los datos.
+Después de recuperar los datos, puede guardarlos en la base de datos en cualquier idioma o exportarlos a una carpeta.</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
     <value>Caja de herramientas</value>
@@ -2002,7 +2007,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Misiones diarias</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Actividad hoy</value>
+    <value>Actividad de hoy</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Mania de tarjetas de rascar</value>
@@ -2176,7 +2181,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Polícromos reclamados</value>
   </data>
   <data name="DailyNoteButton_0DaySRemaining" xml:space="preserve">
-    <value>{0, plural, one {{0} día restante} other {{0} días restantes}}</value>
+    <value>{0} día(s) restante(s)</value>
   </data>
   <data name="InstallGameDialog_MappedNetworkDrivesAreNotSupportedPleaseUseANetworkSharePathStartingWithDoubleBackslashes" xml:space="preserve">
     <value>No se admiten unidades de red asignadas. Utilice una ruta de recurso compartido de red que comience con doble barra invertida (\\).</value>
@@ -2652,13 +2657,13 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Eliminar archivos duplicados</value>
   </data>
   <data name="BackgroundViewPage_0DuplicateFileSHasBeenDeleted" xml:space="preserve">
-    <value>{0, plural, one {Se ha eliminado {0} archivo duplicado.} other {Se han eliminado {0} archivos duplicados.}}</value>
+    <value>Se ha(n) eliminado {0} archivo(s) duplicado(s).</value>
   </data>
   <data name="Common_All" xml:space="preserve">
     <value>Todo</value>
   </data>
   <data name="Common_Video" xml:space="preserve">
-    <value>Video</value>
+    <value>Vídeo</value>
   </data>
   <data name="Common_Time" xml:space="preserve">
     <value>Tiempo</value>
@@ -2745,7 +2750,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Limpiar archivos de fondo del launcher</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Puntos acumulados</value>
+    <value>Puntos periódicos</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Modo de prueba</value>
@@ -2755,6 +2760,9 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
   </data>
   <data name="PlayTimeStatsDialog_PlaytimeStatistics" xml:space="preserve">
     <value>Estadísticas de tiempo de juego</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Total" xml:space="preserve">
+    <value>Total</value>
   </data>
   <data name="PlayTimeStatsDialog_TotalPlaytime" xml:space="preserve">
     <value>Tiempo de juego total</value>
@@ -2792,6 +2800,162 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
   <data name="PlayTimeStatsDialog_StatsTip" xml:space="preserve">
     <value>Las estadísticas se basan en el tiempo de ejecución del juego, no en el tiempo de juego real, y solo sirven como referencia.</value>
   </data>
+  <data name="LauncherConfigView_ViewDetails" xml:space="preserve">
+    <value>Ver detalles</value>
+  </data>
+  <data name="LauncherConfigView_PreRegister" xml:space="preserve">
+    <value>Preinscribirse</value>
+  </data>
+  <data name="GameReservationView_PreRegister" xml:space="preserve">
+    <value>Preinscribirse ahora</value>
+  </data>
+  <data name="LauncherConfigView_InstalledGames" xml:space="preserve">
+    <value>Juegos instalados</value>
+  </data>
+  <data name="LauncherConfigSettingDialog_LauncherChannelSetting" xml:space="preserve">
+    <value>Configuración de canales del launcher</value>
+  </data>
+  <data name="LauncherConfigSettingDialog_AddCustomChannel" xml:space="preserve">
+    <value>Añadir canal personalizado</value>
+  </data>
+  <data name="LauncherConfigSettingDialog_AuthLogin" xml:space="preserve">
+    <value>Inicio de sesión con autorización</value>
+  </data>
+  <data name="LauncherConfigSettingDialog_BetaServer" xml:space="preserve">
+    <value>Servidor beta</value>
+  </data>
+  <data name="FindGamesDialog_FindInstalledGames" xml:space="preserve">
+    <value>Buscar juegos instalados</value>
+  </data>
+  <data name="FindGamesDialog_ScanAllDrives" xml:space="preserve">
+    <value>Escanear todas las unidades</value>
+  </data>
+  <data name="FindGamesDialog_NoGameFilesWereFound" xml:space="preserve">
+    <value>No se encontraron archivos de juego.</value>
+  </data>
+  <data name="FindGamesDialog_SelectTheGamesToAdd" xml:space="preserve">
+    <value>Selecciona los juegos que quieres añadir</value>
+  </data>
+  <data name="FindGamesDialog_AddGames" xml:space="preserve">
+    <value>Añadir juegos</value>
+  </data>
+  <data name="LauncherConfigSettingDialog_IDNameAndRegionCannotBeEmpty" xml:space="preserve">
+    <value>ID, Name y Region no pueden estar vacíos.</value>
+  </data>
+  <data name="LauncherConfigSettingDialog_NoGamesFoundForThisLauncher" xml:space="preserve">
+    <value>No se encontraron juegos para este launcher.</value>
+  </data>
+  <data name="MainView_LogInAgain" xml:space="preserve">
+    <value>Vuelva a iniciar sesión</value>
+  </data>
+  <data name="MainView_UseTheCurrentAccountToLogIntoTheGame" xml:space="preserve">
+    <value>Usar la cuenta actual para iniciar sesión en el juego</value>
+  </data>
+  <data name="MainView_LoginFailed" xml:space="preserve">
+    <value>Error al iniciar sesión</value>
+  </data>
+  <data name="InstallGameDialog_LoadingDownloadResources" xml:space="preserve">
+    <value>Descargando datos</value>
+  </data>
+  <data name="InstallGameDialog_VoiceoverResources" xml:space="preserve">
+    <value>Datos de voz</value>
+  </data>
+  <data name="InstallGameDialog_DownloadResources" xml:space="preserve">
+    <value>Datos de descarga</value>
+  </data>
+  <data name="InstallGameDialog_SpaceRequired" xml:space="preserve">
+    <value>Espacio requerido</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>Fallo al descargar los datos</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>No existen los recursos del juego</value>
+  </data>
+  <data name="InstallGameDialog_LoginExpiredPleaseLogInAgain" xml:space="preserve">
+    <value>Inicio de sesión expirado, vuelve a iniciar sesión.</value>
+  </data>
+  <data name="InstallGameDialog_CurrentAccountDoesnTHaveBetaTestingAccess" xml:space="preserve">
+    <value>Esta cuenta no tiene acceso a la versión beta.</value>
+  </data>
+  <data name="InstallGameDialog_GameVersion" xml:space="preserve">
+    <value>Versión del juego</value>
+  </data>
+  <data name="GameLauncherSettingDialog_StartupSetting" xml:space="preserve">
+    <value>Configuración de inicio</value>
+  </data>
+  <data name="GameLauncherSettingDialog_RenderMode" xml:space="preserve">
+    <value>Modo de renderizado</value>
+  </data>
+  <data name="StartGameButton_UpdatePlugin" xml:space="preserve">
+    <value>Actualizar plugin</value>
+  </data>
+  <data name="Common_LogOut" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="PlayTimeStatsDialog_DayStartsAt" xml:space="preserve">
+    <value>El día comienza a las</value>
+  </data>
+  <data name="PlayTimeStatsDialog_SetTheOffsetRelativeToTheLocalTimeZoneToAlignTheServerTime" xml:space="preserve">
+    <value>Establece el desplazamiento respecto a la zona horaria local para ajustarlo a la hora del servidor.</value>
+  </data>
+  <data name="LauncherConfigView_ShareStorageSpaceWithOtherGamesThroughHardLinks" xml:space="preserve">
+    <value>Comparte espacio de almacenamiento con otros juegos mediante enlaces duros:</value>
+  </data>
+  <data name="LauncherConfigView_ActualStorageSpaceUsed" xml:space="preserve">
+    <value>Espacio de almacenamiento real utilizado:</value>
+  </data>
+  <data name="LauncherConfigView_FindInstalledGamesOrAddChannelServers" xml:space="preserve">
+    <value>Buscar juegos instalados o añadir servidores de canal</value>
+  </data>
+  <data name="FindGamesDialog_QuickSearch" xml:space="preserve">
+    <value>Búsqueda rápida</value>
+  </data>
+  <data name="GameLauncherSettingDialog_ResourceManagement" xml:space="preserve">
+    <value>Gestión de recursos</value>
+  </data>
+  <data name="GameLauncherSettingDialog_CutsceneResourceManagement" xml:space="preserve">
+    <value>Gestión de recursos de cinemáticas</value>
+  </data>
+  <data name="GameLauncherSettingDialog_ManageResource" xml:space="preserve">
+    <value>Gestionar recursos</value>
+  </data>
+  <data name="GameLauncherSettingDialog_GameOrInstallTaskIsRunning" xml:space="preserve">
+    <value>El juego o la tarea de instalación está en ejecución.</value>
+  </data>
+  <data name="GameLauncherSettingDialog_DeletedResource" xml:space="preserve">
+    <value>Recursos eliminados</value>
+  </data>
+  <data name="GameLauncherSettingDialog_CutsceneResourceManageDesc" xml:space="preserve">
+    <value>Elimina algunos recursos de cinemáticas para ahorrar espacio de almacenamiento. Una vez activado, el launcher se encargará de las actualizaciones en caliente del juego.</value>
+  </data>
+  <data name="GameLauncherSettingDialog_CutsceneResourceManifestIsUnavailable" xml:space="preserve">
+    <value>El manifiesto de recursos de cinemáticas no está disponible.</value>
+  </data>
+  <data name="StartGameButton_HotUpdate" xml:space="preserve">
+    <value>Actualización en caliente</value>
+  </data>
+  <data name="StartGameButton_ComingSoon" xml:space="preserve">
+    <value>Próximamente</value>
+  </data>
+  <data name="GameLauncherPage_HotUpdateCheckFailed" xml:space="preserve">
+    <value>Error al comprobar la actualización en caliente</value>
+  </data>
+  <data name="GameLauncherSettingDialog_LocalResource" xml:space="preserve">
+    <value>Recursos locales</value>
+  </data>
+  <data name="HypLoginWindow_UnofficialAPPPleaseBeMindfulOfYourAccountSecurity" xml:space="preserve">
+    <value>Aplicación no oficial. Ten cuidado con la seguridad de tu cuenta.</value>
+  </data>
+  <data name="DailyNoteButton_ToTemperThyselfAndJourneyFar" xml:space="preserve">
+    <value>Templarse y viajar lejos</value>
+  </data>
+  <data name="DailyNoteButton_PeriodProgress" xml:space="preserve">
+    <value>Progreso del período</value>
+  </data>
+  <data name="DailyNoteButton_WeekProgress" xml:space="preserve">
+    <value>Progreso semanal</value>
+  </data>
   <data name="Common_HourShort" xml:space="preserve">
     <value>h</value>
   </data>
@@ -2803,5 +2967,236 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
   </data>
   <data name="PlayTimeStatsDialog_Year" xml:space="preserve">
     <value>Año</value>
+  </data>
+  <data name="Widget_StarwardDailyNote" xml:space="preserve">
+    <value>Starward · Nota diaria</value>
+  </data>
+  <data name="Widget_Updated" xml:space="preserve">
+    <value>Actualizado </value>
+  </data>
+  <data name="Widget_FullAt" xml:space="preserve">
+    <value>Llena a las </value>
+  </data>
+  <data name="Widget_RiduWeekly" xml:space="preserve">
+    <value>Semana de Ridu</value>
+  </data>
+  <data name="Widget_FullyRecovered" xml:space="preserve">
+    <value>Llena</value>
+  </data>
+  <data name="Widget_LoadingDailyNote" xml:space="preserve">
+    <value>Cargando nota diaria…</value>
+  </data>
+  <data name="Widget_ChooseAGame" xml:space="preserve">
+    <value>Elige un juego</value>
+  </data>
+  <data name="Widget_ChooseAGameThenChooseOneOfItsAccounts" xml:space="preserve">
+    <value>Elige un juego y luego una de sus cuentas.</value>
+  </data>
+  <data name="Widget_Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="Widget_ChooseAnAccount" xml:space="preserve">
+    <value>Elige una cuenta</value>
+  </data>
+  <data name="Widget_ChooseAGameAboveFirst" xml:space="preserve">
+    <value>Primero elige un juego arriba.</value>
+  </data>
+  <data name="Widget_CurrentGame" xml:space="preserve">
+    <value>Juego actual: </value>
+  </data>
+  <data name="Widget_ThisGameHasNoAvailableAccounts" xml:space="preserve">
+    <value>Este juego no tiene cuentas disponibles.</value>
+  </data>
+  <data name="Widget_ChooseAnotherGame" xml:space="preserve">
+    <value>Elegir otro juego</value>
+  </data>
+  <data name="Widget_NoGameAccount" xml:space="preserve">
+    <value>Sin cuenta de juego</value>
+  </data>
+  <data name="Widget_OpenStarwardBindAHoYoLABAccountAndRefreshTheDailyNoteFirst" xml:space="preserve">
+    <value>Abre Starward, vincula una cuenta de HoYoLAB y actualiza primero la nota diaria.</value>
+  </data>
+  <data name="Widget_AccountRemoved" xml:space="preserve">
+    <value>Cuenta eliminada</value>
+  </data>
+  <data name="Widget_ThisAccountNoLongerExistsRemoveAndReAddTheWidgetToChooseAnotherAccount" xml:space="preserve">
+    <value>Esta cuenta ya no existe. Elimina y vuelve a añadir el widget para elegir otra cuenta.</value>
+  </data>
+  <data name="Widget_DailyNoteUnavailable" xml:space="preserve">
+    <value>Nota diaria no disponible</value>
+  </data>
+  <data name="Widget_StarwardDataServiceIsNotAvailable" xml:space="preserve">
+    <value>El servicio de datos de Starward no está disponible.</value>
+  </data>
+  <data name="Widget_ParametricTransformer" xml:space="preserve">
+    <value>Transformador paramétrico</value>
+  </data>
+  <data name="Widget_Ready" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Widget_CoolingDown" xml:space="preserve">
+    <value>Enfriando</value>
+  </data>
+  <data name="Widget_WeeklyBossDiscounts" xml:space="preserve">
+    <value>Descuento semanal</value>
+  </data>
+  <data name="Widget_ThisServerDoesNotSupportDailyNotes" xml:space="preserve">
+    <value>Este servidor no admite notas diarias.</value>
+  </data>
+  <data name="Widget_ReservePower" xml:space="preserve">
+    <value>Poder reservado</value>
+  </data>
+  <data name="Widget_Membership" xml:space="preserve">
+    <value>Membresía</value>
+  </data>
+  <data name="Widget_BlindBox" xml:space="preserve">
+    <value>Caja sorpresa</value>
+  </data>
+  <data name="Widget_DailyCommissionComplete" xml:space="preserve">
+    <value>Comisión diaria completada</value>
+  </data>
+  <data name="Widget_VideoStore" xml:space="preserve">
+    <value>Tienda de video</value>
+  </data>
+  <data name="Widget_Bounty" xml:space="preserve">
+    <value>Encargos</value>
+  </data>
+  <data name="Widget_Claimed" xml:space="preserve">
+    <value>Reclamado</value>
+  </data>
+  <data name="Widget_Unclaimed" xml:space="preserve">
+    <value>Sin reclamar</value>
+  </data>
+  <data name="Widget_Genshin" xml:space="preserve">
+    <value>Genshin</value>
+  </data>
+  <data name="Widget_StarRail" xml:space="preserve">
+    <value>Star Rail</value>
+  </data>
+  <data name="Widget_ZZZ" xml:space="preserve">
+    <value>ZZZ</value>
+  </data>
+  <data name="Widget_BackgroundCharacterImages" xml:space="preserve">
+    <value>Imágenes de personajes de fondo</value>
+  </data>
+  <data name="Widget_BackgroundSelectionHint" xml:space="preserve">
+    <value>Si no se selecciona ninguna, se usa la primera imagen. Si se seleccionan varias, se elige una imagen diferente al azar cada vez que se actualiza la tarjeta.</value>
+  </data>
+  <data name="Widget_NoBackgroundImagesAvailable" xml:space="preserve">
+    <value>No hay imágenes de fondo disponibles.</value>
+  </data>
+  <data name="Widget_FailedToLoadBackgroundImages" xml:space="preserve">
+    <value>No se pudieron cargar las imágenes de fondo.</value>
+  </data>
+  <data name="AdvancedSetting_ConvertToInstallation" xml:space="preserve">
+    <value>Convertir a versión instalada</value>
+  </data>
+  <data name="AdvancedSetting_MigrateDataFilesToTargetFolder" xml:space="preserve">
+    <value>Migrar los archivos de datos a la carpeta de destino.</value>
+  </data>
+  <data name="AdvancedSetting_TargetFolder" xml:space="preserve">
+    <value>Carpeta de destino:</value>
+  </data>
+  <data name="AdvancedSetting_MigrateData" xml:space="preserve">
+    <value>Migrar datos</value>
+  </data>
+  <data name="AdvancedSetting_CannotMigrate" xml:space="preserve">
+    <value>No se puede migrar</value>
+  </data>
+  <data name="AdvancedSetting_TheDatabaseFileAlreadyExistsInTheTargetFolder" xml:space="preserve">
+    <value>El archivo de base de datos ya existe en la carpeta de destino.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingDatabase" xml:space="preserve">
+    <value>Migrando base de datos...</value>
+  </data>
+  <data name="AdvancedSetting_UserDataFolderNotExists" xml:space="preserve">
+    <value>La carpeta de datos del usuario no existe.</value>
+  </data>
+  <data name="AdvancedSetting_MigratingFiles" xml:space="preserve">
+    <value>Migrando archivos...</value>
+  </data>
+  <data name="AdvancedSetting_Migrate0FilesSuccessfully" xml:space="preserve">
+    <value>Se migraron correctamente {0} archivos</value>
+  </data>
+  <data name="AdvancedSetting_MigrationCancelled" xml:space="preserve">
+    <value>Migración cancelada.</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFailed" xml:space="preserve">
+    <value>Error al migrar</value>
+  </data>
+  <data name="AdvancedSetting_MigrateFinished" xml:space="preserve">
+    <value>Migración completada</value>
+  </data>
+  <data name="AdvancedSetting_PleaseDownloadTheInstallationPackageFromTheProjectHomepageAndRunIt" xml:space="preserve">
+    <value>Descarga el paquete de instalación desde la página principal del proyecto y ejecútalo.</value>
+  </data>
+  <data name="AdvancedSetting_OpenHomepage" xml:space="preserve">
+    <value>Abrir página principal</value>
+  </data>
+  <data name="AdvancedSetting_Latter" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="AdvancedSetting_ItIsAlreadyAnInstalledVersionOrRunningOnARemovableStorageDeviceSoNoConversionIsNeeded" xml:space="preserve">
+    <value>Ya es una versión instalada o se está ejecutando en un dispositivo de almacenamiento extraíble, por lo que no es necesaria la conversión.</value>
+  </data>
+  <data name="GameRecordPage_PlanetCard" xml:space="preserve">
+    <value>Tarjeta de presentación planetaria</value>
+  </data>
+  <data name="GameLauncherSettingDialog_UnlockPetitPlanetMouseBoundary" xml:space="preserve">
+    <value>Desbloquear el límite de movimiento del ratón en Petit Planet</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExtern" xml:space="preserve">
+    <value>Combinar archivos de predescarga</value>
+  </data>
+  <data name="ToolboxSetting_GameInstallExternDescription" xml:space="preserve">
+    <value>Combina los archivos de predescarga en la carpeta staging sin modificar el juego instalado.</value>
+  </data>
+  <data name="PreMergeWindow_Loading" xml:space="preserve">
+    <value>Cargando juegos...</value>
+  </data>
+  <data name="PreMergeWindow_MergeFullVersion" xml:space="preserve">
+    <value>Nueva versión completa</value>
+  </data>
+  <data name="PreMergeWindow_MergeNewFilesOnly" xml:space="preserve">
+    <value>Solo archivos nuevos</value>
+  </data>
+  <data name="PreMergeWindow_StartMerge" xml:space="preserve">
+    <value>Iniciar combinación</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmTitle" xml:space="preserve">
+    <value>Tarea en curso</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmContent" xml:space="preserve">
+    <value>Cerrar la ventana interrumpirá la tarea actual. ¿Continuar?</value>
+  </data>
+  <data name="PreMergeWindow_CloseConfirmPrimary" xml:space="preserve">
+    <value>Cerrar e interrumpir</value>
+  </data>
+  <data name="PreMergeWindow_NoGames" xml:space="preserve">
+    <value>Actualmente no hay juegos instalados en predescarga.</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadNotAvailable" xml:space="preserve">
+    <value>No hay ningún recurso de predescarga disponible.</value>
+  </data>
+  <data name="PreMergeWindow_InstalledVersion" xml:space="preserve">
+    <value>Versión instalada</value>
+  </data>
+  <data name="PreMergeWindow_PredownloadVersion" xml:space="preserve">
+    <value>Versión de predescarga</value>
+  </data>
+  <data name="PreMergeWindow_MergeMode" xml:space="preserve">
+    <value>Modo de combinación</value>
+  </data>
+  <data name="PreMergeWindow_Written" xml:space="preserve">
+    <value>Escrito</value>
+  </data>
+  <data name="PreMergeWindow_Speed" xml:space="preserve">
+    <value>Velocidad</value>
+  </data>
+  <data name="PreMergeWindow_Remaining" xml:space="preserve">
+    <value>Restante</value>
+  </data>
+  <data name="PreMergeWindow_Completed" xml:space="preserve">
+    <value>Combinación completada</value>
   </data>
 </root>

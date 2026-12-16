@@ -1,5 +1,88 @@
 # Starward fix mod — maintenance snapshot
 
+## Starward 0.19.6
+
+Основа форка — версия 0.19.6 (`7970990a251f7dfffe3920204dda12beaa3dbf5e`).
+При переносе правок сравнивайте этот тег с веткой `agent/starward-testing`.
+Для выпуска из `main` номер сборки задают поля `version` и `fork_revision` в разделе `current_baseline` файла `manifest.json`.
+Теги вида `v0.19.6-fix-mod` не запускают публикацию предварительных версий оригинала.
+
+Для автообновления публикуйте стабильный выпуск **Latest** на проверенном коммите `main`. Для первой ревизии используйте тег `v0.19.6-fix-mod` и файлы `Starward_0.19.6_fix_mod_x64.zip` и `Starward_0.19.6_fix_mod_arm64.zip`. Для исправлений без смены основы увеличивайте `fork_revision`: для ревизии 2 тег `v0.19.6.2-fix-mod`, файлы `Starward_0.19.6.2_fix_mod_<архитектура>.zip`, версия приложения `0.19.6-fork.2`.
+
+Собирайте ZIP из артефакта Release этого же коммита: в корне архива должны находиться `version.ini`, `Starward.exe`, документация, скрипты виджета и папка `app-build.<первые 7 символов SHA>`. Проверьте SHA-256 обоих архивов по данным GitHub перед публикацией. Не меняйте опубликованные теги и архивы на месте.
+
+## Starward 0.19.5 port
+
+The previous baseline was Starward 0.19.5 (`27691faa9984eab36242a047b88b9a1eb8057c39`).
+
+- Preserve the upstream maintenance response handling alongside the fork's Genshin cutscene manifest timeout and retry.
+- Resolve game executables by game ID, retaining the HoYoPlay configuration fallback for test servers and the standalone Nexus Anima channel.
+- Keep upstream's explicit one-time bindings on the fork's adaptive Star Rail and gacha layouts, and ship the portable [widget installer](windows-11-widgets.md) with test builds.
+
+## Starward 0.19.4 port
+
+The previous baseline was Starward 0.19.4 (`eb044b1bbe80d9930ad7804e3dd88f1692ccf847`).
+
+- Preserve upstream's Petit Planet support, HDD installation limits and authorized HoYoverse Pass launch fix alongside the fork's separate Nexus Anima channel and HoYoLAB scheduling.
+- Apply the day-start correction to the fork's local calendar aggregation and retain the separate Windows 11 widget identity.
+
+## Starward 0.19.3 port
+
+The previous baseline was Starward 0.19.3 (`e4b0769a5525f26cf61af8c3c6f1a23c17136459`).
+
+- Preserve upstream's game-update fixes, widget provider startup and widget services alongside the fork's startup and HoYoLAB scheduling.
+- Keep Windows CI regression tests and the update-disabled test builds, with upstream's checks for build command failures.
+- Keep the new widget resources alongside the fork's localized time, calendar and import strings. HoYoverse Pass sign-in remains upstream-based.
+- For the test artifacts, [Windows 11 widgets](windows-11-widgets.md) are registered with a separate package identity and COM class; the official installation is not replaced.
+
+## Starward 0.19.2 port
+
+The previous baseline was Starward 0.19.2 (`acb272dfc4cad2267f0e3486276633b11b478626`).
+
+- Use the official HoYoLAB request changes for the international HSR `-10001` fix.
+  The experimental 0.19.0 Pass exchange stays in history only.
+- Retain the upstream Genshin HDR setting fix and the Pass account display fix.
+- Preserve the upstream Genshin daily-note progress strings and the fork's
+  time, calendar, resource-manager, and legacy import strings.
+- Keep the fork's manifest timeout and retry, legacy import validation,
+  background initialization fix, and region-aware Passport lookup.
+
+## Starward 0.19.1 port
+
+The previous baseline was Starward 0.19.1 (`8282cdf9ca971c86eb75f0145a8338dbb5ebe788`).
+The following entries describe earlier ports.
+
+- Use the unmodified upstream Passport implementation. The HSR calendar keeps
+  its existing retry through the shared Passport service. The 0.19.0 token
+  experiments (`35e47a46`, `0eec71d8`) are preserved in Git history only.
+- Keep upstream's Honkai Impact 3rd pre-download and playtime recorder fixes.
+  The playtime calendar retains the fork's local-time aggregation and year picker.
+- Keep the upstream Challenge Peak visibility fix alongside the fork's wrapping
+  and adaptive card heights.
+- When migrating a database from before schema 22, copy the existing HoYoLAB
+  schedule keys into the new settings table. This does not recover settings that
+  were already dropped by an earlier migration.
+- Run the regression project and the full Windows CI matrix. Validate live
+  HoYoLAB sign-in separately with a user account.
+
+## Starward 0.19.0 port
+
+The previous baseline was [Starward 0.19.0](https://github.com/Scighost/Starward/releases/tag/0.19.0)
+(`747ed10b8906e76d650639101c988a2edca9ba42`). The 0.18.2 snapshot below
+and the historical manifest entries describe the earlier port.
+
+- Nexus Anima uses a built-in standalone HoYoPlay channel. Select that channel
+  and locate the directory with `NexusAnima.exe` after the 0.19.0 channel migration.
+- HoYoLAB scheduling uses the new per-game services. Star Rail calendar requests
+  retry once after renewal through a saved Passport session. Upstream 0.19.0
+  lists HTTP 404 on global Battle Records sign-in as a known issue.
+- The playtime calendar retains year selection, future placeholders, localized
+  duration units and local-date aggregation. It also respects the new day offset.
+- Preserve the Star Rail layout, gacha layout and Genshin Self Query changes.
+  Run the regression project on .NET 11 and the full Windows CI matrix.
+
+## Starward 0.18.2 snapshot
+
 This document describes the verified custom modification set currently ported to **Starward 0.18.2**.
 
 ## Current canonical baseline
